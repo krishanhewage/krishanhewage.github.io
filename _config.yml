@@ -10,20 +10,19 @@
 ############################
 
 # Name of website
-title: KRISHAN
+title: Creator Vault
 
 # Your name to show in the footer
-author: KRISHAN
+author: Creator Vault
 
 ###############################################
 # --- List of links in the navigation bar --- #
 ###############################################
 
 navbar-links:
-  About Me: "aboutme"
-  Resources:
-    - My Tech Blog: "https://techgenzonic.online"
-  Contact Me: "https://techgenzonic.online"
+  What's Inside: "/#inside"
+  Results: "/#results"
+  FAQ: "/#faq"
 
 ################
 # --- Logo --- #
@@ -49,13 +48,6 @@ round-avatar: true
 # You can change the order that they show up on the page by changing the order here.
 # Uncomment the links you want to show and add your information to each one.
 social-network-links:
-  email: "someone@example.com"
-  rss: true  # remove this line if you don't want to show an RSS link at the bottom
-  facebook: deanattali
-  github: daattali
-  twitter: daattali
-  patreon: DeanAttali
-  youtube: c/daattali
 #  medium: yourname
 #  reddit: yourname
 #  linkedin: daattali
