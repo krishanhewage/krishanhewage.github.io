@@ -1,0 +1,14 @@
+THE AI CREATOR OS — START HERE
+
+Included files
+- creator-os-guide.html: the field guide and 12 reusable AI prompt playbooks.
+- creator-os-planner.csv: a 30-day planning and experiment tracker. Open it in a spreadsheet app.
+
+Suggested first session
+1. Read the Creator Context section in the guide and fill it in for your work.
+2. Collect a small set of real audience questions. Remove names and private details.
+3. Use the audience-question and idea-scoring playbooks to select one useful topic.
+4. Draft, fact-check, and adapt a post. Keep your own judgment in the process.
+5. Add the post and one intended outcome to the planner, then review what happened.
+
+The prompts are model-agnostic starting points; they do not guarantee reach, sales, or other outcomes. Verify claims and follow your platform's current rules.

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The AI Creator OS — Creator Vault</title>
+  <style>
+    :root { --ink:#18181b; --coral:#ff6846; --cream:#f7f3ed; --yellow:#f4c95d; --line:#ded8ce; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--cream); font:16px/1.65 Arial,sans-serif; }
+    .page { width:min(900px, calc(100% - 32px)); margin:28px auto; overflow:hidden; background:#fff; border:1px solid var(--line); border-radius:16px; }
+    .cover { min-height:520px; padding:48px; display:flex; flex-direction:column; color:#fff; background:var(--ink); }
+    .cover small,.label { letter-spacing:.16em; font-size:11px; font-weight:bold; text-transform:uppercase; }
+    .cover h1 { margin:auto 0 16px; color:var(--yellow); font-size:clamp(54px,10vw,92px); line-height:.9; letter-spacing:-.07em; }
+    .cover p { max-width:540px; color:#d5d1ca; font-size:18px; }
+    .cover .meta { margin-top:30px; color:#aaa7a2; font-size:12px; }
+    main { padding:42px 54px; }
+    h2 { margin:56px 0 16px; font-size:34px; line-height:1.1; letter-spacing:-.04em; }
+    h3 { margin:24px 0 8px; font-size:20px; }
+    p { margin:10px 0 16px; }
+    .intro { font-size:19px; color:#625e57; }
+    .note,.prompt,.score,.sprint { margin:16px 0; border-radius:10px; padding:18px; }
+    .note { background:#fff4d5; border:1px solid #e8d28f; }
+    .prompt { background:#f7f3ed; border-left:5px solid var(--coral); }
+    .prompt pre { white-space:pre-wrap; font:14px/1.55 Arial,sans-serif; margin:10px 0 0; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .card { padding:16px; border:1px solid var(--line); border-radius:10px; background:#fffdf9; }
+    .card b { color:var(--coral); }
+    .steps { padding-left:22px; }
+    .steps li { padding:4px 0; }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th,td { border:1px solid var(--line); text-align:left; vertical-align:top; padding:10px; }
+    th { background:var(--ink); color:#fff; }
+    .score { border:1px solid var(--line); background:#fffdf9; }
+    .score strong { color:var(--coral); }
+    .line { height:1px; margin:28px 0; background:var(--line); }
+    footer { border-top:1px solid var(--line); padding:22px 54px; color:#777269; font-size:12px; }
+    @media(max-width:620px) {
+      .page { width:100%; margin:0; border:0; border-radius:0; }
+      .cover { min-height:430px; padding:30px; }
+      main { padding:28px 22px; }
+      .grid { grid-template-columns:1fr; }
+      h2 { font-size:29px; }
+      footer { padding:20px 22px; }
+    }
+    @media print {
+      body { background:#fff; }
+      .page { width:100%; margin:0; border:0; border-radius:0; }
+      .cover { page-break-after:always; }
+      h2 { page-break-after:avoid; }
+      .prompt,.card,.note { break-inside:avoid; }
+    }
+  </style>
+</head>
+<body>
+  <article class="page">
+    <header class="cover">
+      <small>CREATOR VAULT · FIELD GUIDE 01</small>
+      <h1>THE AI<br>CREATOR OS</h1>
+      <p>A human-first system for turning real audience insight into original content, a sustainable publishing rhythm, and better next experiments.</p>
+      <div class="meta">FIELD GUIDE · PROMPT PLAYBOOKS · 30-DAY PLAN · SCORECARD</div>
+    </header>
+
+    <main>
+      <p class="intro">This is not a promise of viral reach. It is a repeatable way to do the work: listen, choose a useful idea, make it yours, publish, and learn.</p>
+      <div class="note"><b>Start here:</b> AI can help organize, brainstorm, and edit. It cannot supply your lived experience, verify every claim, or guarantee an audience response. Keep a human review step before every post.</div>
+
+      <h2>01 · Set up your creator context</h2>
+      <p>Give your AI assistant a concise source of truth. Keep it in a document and paste it into a new chat when needed. Replace every bracketed field with information you can stand behind.</p>
+      <div class="prompt"><b>Creator context template</b><pre>WHO I HELP: [specific audience and situation]
+WHAT I HELP THEM DO: [credible outcome, without guarantees]
+MY EXPERIENCE: [firsthand skills, examples, limits]
+MY POINT OF VIEW: [what I believe and why]
+TOPICS I CAN TEACH: [3–5 areas]
+TOPICS I WILL NOT CLAIM EXPERTISE IN: [boundaries]
+VOICE: [3 adjectives] / Avoid: [phrases or tones]
+CHANNELS: [where I publish and typical formats]
+AUDIENCE ACTION: [what a useful next step looks like]
+CONTENT RULES: Never invent statistics, quotes, credentials, testimonials, or personal stories. Flag claims that need a source.</pre></div>
+
+      <h2>02 · Build an idea backlog from real signals</h2>
+      <div class="grid">
+        <div class="card"><b>Questions</b><br>Support inbox, sales calls, comments, community threads, FAQs.</div>
+        <div class="card"><b>Friction</b><br>Steps people find confusing, slow, risky, or surprisingly difficult.</div>
+        <div class="card"><b>Language</b><br>Exact phrases your audience uses. Remove personal data before pasting into tools.</div>
+        <div class="card"><b>Evidence</b><br>Your own examples, public documentation, first-party data, and credible sources.</div>
+      </div>
+      <h3>Prioritize before you produce</h3>
+      <p>Score candidate ideas from 1–5 on audience relevance, usefulness, evidence you can provide, and fit with your offer. Add the scores (maximum 20). Start with an idea scoring at least 14 and with no zero in evidence. This is a sorting aid, not a prediction of reach.</p>
+      <div class="score"><strong>Idea score = relevance + usefulness + evidence + fit</strong><br>Keep the original question beside the idea so the post answers something real.</div>
+
+      <h2>03 · The 12 prompt playbooks</h2>
+      <p>Run prompts as small steps rather than asking AI to “make a viral post.” Replace the brackets, provide the relevant context, and check the output against the quality gate.</p>
+
+      <div class="prompt"><b>1. Audience question miner</b><pre>Using only these anonymized questions and observations, group them into recurring audience problems. Preserve the audience's wording where useful. Do not infer demographics or motives. Return: theme, example question, likely information gap, and one follow-up question I should investigate. Input: [paste anonymized notes]</pre><b>Gate:</b> Every theme traces back to a real input.</div>
+      <div class="prompt"><b>2. Idea backlog builder</b><pre>Use my Creator Context and these verified audience questions to propose 12 content ideas. For each, include the audience question answered, one practical takeaway, the evidence or experience I need, and a suggested format. Do not invent results or claim an idea will go viral. Questions: [paste]</pre><b>Gate:</b> Delete ideas for which you have no useful answer or proof.</div>
+      <div class="prompt"><b>3. Idea scoring partner</b><pre>Score these ideas 1–5 for audience relevance, usefulness, evidence available, and fit with my work. Explain each score in one sentence and identify missing evidence. Do not score likely reach. Rank by total, then flag any idea with evidence below 3. Ideas: [paste]</pre><b>Gate:</b> You make the final selection; score is not a performance forecast.</div>
+      <div class="prompt"><b>4. Content brief generator</b><pre>Turn this selected idea into a one-page brief: audience, their starting question, one-sentence answer, 3 supporting points, example I can personally verify, caveat or nuance, desired reader action, and a 5-part outline. Ask me questions instead of filling gaps. Idea: [paste]</pre><b>Gate:</b> Fill any gaps with your own knowledge or sources before drafting.</div>
+      <div class="prompt"><b>5. Short-form script drafter</b><pre>Draft a [duration]-second spoken script from my approved brief. Use natural spoken language, one idea only, a clear opening, useful steps, and a specific close. Mark any factual claim [VERIFY]. Do not invent a story, statistic, quote, or outcome. Return script plus on-screen text suggestions. Brief: [paste]</pre><b>Gate:</b> Read aloud, remove unnatural phrases, verify every claim.</div>
+      <div class="prompt"><b>6. Carousel / visual explainer</b><pre>Convert my approved brief into a [number]-panel explainer. Each panel: one short headline and one concrete supporting sentence. Make the sequence understandable without the caption. Include a final action that helps the reader, not engagement bait. Flag claims [VERIFY]. Brief: [paste]</pre><b>Gate:</b> One takeaway per panel; the opening matches what follows.</div>
+      <div class="prompt"><b>7. Useful long-form draft</b><pre>Create an outline, not a finished article, from this brief. Include a direct answer near the top, logical headings, one illustrative example clearly marked for my confirmation, and a section for limitations. Separate sourced facts from my opinions. Brief: [paste]</pre><b>Gate:</b> Add source links and original examples yourself before publishing.</div>
+      <div class="prompt"><b>8. Voice and clarity editor</b><pre>Edit this draft for clarity and flow while preserving my meaning and point of view. Do not add claims, examples, anecdotes, hype, or certainty. Return: (1) lightly edited draft, (2) a short list of substantive changes, (3) any sentence whose meaning is unclear. Draft: [paste]</pre><b>Gate:</b> Accept edits individually; read the final in your own voice.</div>
+      <div class="prompt"><b>9. Claim and source audit</b><pre>Review this draft. Extract every factual, numerical, comparative, medical, financial, or legal claim. For each, quote the claim and label it: needs source / needs qualification / opinion / firsthand experience. Do not validate claims from memory. Suggest what source would be needed. Draft: [paste]</pre><b>Gate:</b> Verify from primary or credible sources; remove unsupported claims.</div>
+      <div class="prompt"><b>10. Cross-channel repurposer</b><pre>Adapt this approved core idea into: a short video outline, a text post, a carousel outline, and a newsletter opening. Preserve the same central point but fit each channel's conventions. Do not simply truncate. Mark what needs a new example or context. Core idea and source draft: [paste]</pre><b>Gate:</b> Add channel-specific value; do not post identical filler everywhere.</div>
+      <div class="prompt"><b>11. Editorial calendar assembler</b><pre>Arrange these approved ideas into a four-week calendar with a sustainable cadence of [number] posts per week. Balance teach, demonstrate, reflect, invite, and conversation. Include format, production effort (S/M/L), one purpose, and a review date. Leave rest days blank. Ideas: [paste]</pre><b>Gate:</b> The schedule fits your real capacity; blank days are intentional.</div>
+      <div class="prompt"><b>12. Weekly learning review</b><pre>Compare this week's posts against my stated goal and the prior comparable period. Summarize observations without implying causation. Note small sample sizes, distribution changes, and missing data. Give 3 possible explanations and one low-cost experiment for next week. Do not recommend posting more solely to increase volume. Data: [paste]</pre><b>Gate:</b> Treat patterns as hypotheses; change one variable at a time.</div>
+
+      <h2>04 · A 30-day publishing plan</h2>
+      <p>Use the included CSV planner to customize the prompts and track production. Suggested baseline: three publishing days per week, one planning/review block, and at least one rest day. Adjust to capacity and channel needs.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Week</th><th>Focus</th><th>Deliverable</th><th>Review question</th></tr></thead>
+          <tbody>
+            <tr><td>1 · Listen</td><td>Collect recurring questions; choose one audience segment and a clear point of view.</td><td>10 researched ideas, 3 prioritized briefs.</td><td>Do real audience signals support these ideas?</td></tr>
+            <tr><td>2 · Create</td><td>Draft and publish a useful explainer, an example, and a conversation starter.</td><td>3 original posts from 2–3 briefs.</td><td>Is the point clear and verifiable?</td></tr>
+            <tr><td>3 · Adapt</td><td>Repurpose one strong core idea into two genuinely native formats.</td><td>1 core asset plus 2 adaptations.</td><td>Does each format add context or utility?</td></tr>
+            <tr><td>4 · Learn</td><td>Review comparable outcomes, audience replies, effort, and what felt sustainable.</td><td>Scorecard and one next-month experiment.</td><td>What will I repeat, revise, or stop—and why?</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>30 daily actions (choose a sustainable cadence)</h3>
+      <div class="grid">
+        <div class="card"><b>Days 1–5 · Listen</b><br>Gather questions; remove private details; cluster themes; clarify your audience; list evidence you can use.</div>
+        <div class="card"><b>Days 6–10 · Choose</b><br>Score ideas; select 3; write briefs; identify caveats; plan one small batch session.</div>
+        <div class="card"><b>Days 11–15 · Create</b><br>Draft one explainer; fact-check; record or design; publish; note audience questions.</div>
+        <div class="card"><b>Days 16–20 · Adapt</b><br>Choose a core idea; make a channel-native adaptation; publish; reply thoughtfully; capture new questions.</div>
+        <div class="card"><b>Days 21–25 · Experiment</b><br>Pick one variable; write a hypothesis; publish a comparable post; record context; avoid changing several things at once.</div>
+        <div class="card"><b>Days 26–30 · Review</b><br>Compare outcomes; ask what was useful; review effort; keep one practice; set one next-month test.</div>
+      </div>
+
+      <h2>05 · Repurpose without making content sludge</h2>
+      <ol class="steps">
+        <li>Start with one useful answer, not a pile of formats.</li>
+        <li>Keep the central claim, then choose the best example for each channel.</li>
+        <li>Change the structure: a spoken demonstration is not a text thread copied line by line.</li>
+        <li>Check each version for missing context, accessibility, and platform-specific requirements.</li>
+        <li>Retire adaptations that add no new utility; more output is not automatically more value.</li>
+      </ol>
+      <div class="note"><b>Accessibility check:</b> Add accurate captions to video, meaningful alt text to informative images, readable contrast, and plain-language headings.</div>
+
+      <h2>06 · Measure, learn, and protect trust</h2>
+      <p>Pick one primary purpose for each post: discovery, depth, conversation, or action. Compare like with like and note the distribution context. A single post is a noisy sample, not proof.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Purpose</th><th>Useful signals</th><th>Ask</th></tr></thead>
+          <tbody>
+            <tr><td>Discovery</td><td>Reach, impressions, qualified new viewers</td><td>Did the intended audience encounter it?</td></tr>
+            <tr><td>Depth</td><td>Watch time, completion, saves, meaningful reads</td><td>Did people stay with the explanation?</td></tr>
+            <tr><td>Conversation</td><td>Relevant replies, questions, thoughtful shares</td><td>Did it help someone express a real need?</td></tr>
+            <tr><td>Action</td><td>Clicks, sign-ups, inquiries attributable to the post</td><td>Was the next step clear and appropriate?</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="score"><b>One-variable experiment:</b> “For the next [n] comparable posts, I will change [one variable]. I expect [observable signal] because [reason]. I will review on [date].” Record what happened—including no change—and decide whether to repeat, revise, or stop.</div>
+      <h3>Non-negotiable trust checks</h3>
+      <ul class="steps">
+        <li>Never paste confidential client, customer, or private community information into a tool without authorization and appropriate safeguards.</li>
+        <li>Do not fabricate testimonials, metrics, sources, credentials, or personal experience.</li>
+        <li>Verify claims and links. Add context and disclose material relationships when required.</li>
+        <li>Respect copyright, platform rules, and people’s consent. Avoid asking AI to imitate a living creator's distinctive voice.</li>
+        <li>Follow current laws, platform policies, and professional guidance for your field.</li>
+      </ul>
+
+      <h2>07 · Your first 60-minute setup</h2>
+      <div class="grid">
+        <div class="card"><b>10 min</b><br>Complete the Creator Context template.</div>
+        <div class="card"><b>15 min</b><br>Collect 10 anonymized audience questions.</div>
+        <div class="card"><b>10 min</b><br>Score the ideas and choose one.</div>
+        <div class="card"><b>20 min</b><br>Build a brief, draft, verify, and adapt one post.</div>
+        <div class="card"><b>5 min</b><br>Schedule a review and choose one outcome to observe.</div>
+      </div>
+      <p class="line"></p>
+      <p><b>The operating principle:</b> let AI reduce friction around your work, not replace the judgment and experience that make the work worth reading.</p>
+    </main>
+    <footer>Creator Vault · The AI Creator OS · Educational resource; adapt to your platform, audience, and professional obligations.</footer>
+  </article>
+</body>
+</html>
