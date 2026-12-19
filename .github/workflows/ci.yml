@@ -22,4 +22,4 @@ jobs:
       - name: Validate site metadata, links, and downloads
         env:
           SITE_ROOT: _site
-        run: node --test scripts/site-validation.test.mjs
+        run: node --test scripts/site-validation.test.mjs scripts/download-gate-worker.test.mjs
