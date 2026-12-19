@@ -4,9 +4,10 @@ const DEFAULT_TOKEN_URL = "https://api.amazon.com/auth/o2/token";
 const tokenCache = new Map();
 
 class UpstreamError extends Error {
-  constructor(status) {
+  constructor(status, phase) {
     super("Creators API request failed");
     this.status = status;
+    this.phase = phase;
   }
 }
 
@@ -93,16 +94,16 @@ async function getAccessToken(env, fetchImpl) {
       scope: "creatorsapi::default"
     })
   });
-  if (!tokenResponse.ok) throw new UpstreamError(tokenResponse.status);
+  if (!tokenResponse.ok) throw new UpstreamError(tokenResponse.status, "authentication");
 
   let tokenBody;
   try {
     tokenBody = await tokenResponse.json();
   } catch {
-    throw new UpstreamError(502);
+    throw new UpstreamError(502, "authentication");
   }
   if (typeof tokenBody.access_token !== "string" || !tokenBody.access_token) {
-    throw new UpstreamError(502);
+    throw new UpstreamError(502, "authentication");
   }
 
   const expiresIn = Number(tokenBody.expires_in);
@@ -182,13 +183,18 @@ export async function handleSearchRequest(request, env, fetchImpl = fetch) {
         ]
       })
     });
-    if (!apiResponse.ok) throw new UpstreamError(apiResponse.status);
+    if (!apiResponse.ok) throw new UpstreamError(apiResponse.status, "catalog search");
 
-    const body = await apiResponse.json();
+    let body;
+    try {
+      body = await apiResponse.json();
+    } catch {
+      throw new UpstreamError(502, "catalog search");
+    }
     const items = body && body.searchResult && body.searchResult.items;
-    if (!Array.isArray(items)) throw new UpstreamError(502);
+    if (!Array.isArray(items)) throw new UpstreamError(502, "catalog search");
     const products = items.map((item) => mapProduct(item, partnerTag)).filter(Boolean);
-    if (items.length > 0 && products.length === 0) throw new UpstreamError(502);
+    if (items.length > 0 && products.length === 0) throw new UpstreamError(502, "catalog search");
 
     return jsonResponse({
       checkedAt: new Date().toISOString(),
@@ -197,7 +203,10 @@ export async function handleSearchRequest(request, env, fetchImpl = fetch) {
   } catch (error) {
     if (error instanceof UpstreamError) {
       const status = error.status === 429 ? 503 : 502;
-      return jsonResponse({ error: "Amazon product search is temporarily unavailable. Please try again shortly." }, status, origin);
+      const errorMessage = error.phase === "authentication"
+        ? "Amazon authentication failed (HTTP " + error.status + "). Check the Creators API Client ID and Client Secret."
+        : "Amazon Creators API search failed (HTTP " + error.status + "). Check that US marketplace access is enabled.";
+      return jsonResponse({ error: errorMessage }, status, origin);
     }
     return jsonResponse({ error: "Amazon product search is temporarily unavailable. Please try again shortly." }, 502, origin);
   }
