@@ -18,6 +18,21 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 3px solid #315e58; outline-offset: 4px; }
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 100;
+  padding: 10px 14px;
+  transform: translateY(-160%);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 800;
+}
+.skip-link:focus { transform: translateY(0); }
 
 .announcement {
   height: 34px;
@@ -64,6 +79,7 @@ a { color: inherit; text-decoration: none; }
   font-family: "Manrope", sans-serif;
   font-weight: 800;
   font-size: 18px;
+  white-space: nowrap;
 }
 .brand-mark {
   width: 38px;
@@ -86,6 +102,7 @@ a { color: inherit; text-decoration: none; }
   padding: 11px 16px;
   font-size: 13px;
   font-weight: 800;
+  white-space: nowrap;
   box-shadow: 3px 3px 0 var(--ink);
   transition: transform .2s, box-shadow .2s;
 }
@@ -159,25 +176,7 @@ em {
 }
 .button-primary:hover { transform: translate(3px,3px); box-shadow: 2px 2px 0 var(--ink); }
 .text-link { font-size: 13px; font-weight: 800; border-bottom: 1px solid var(--ink); padding: 7px 0 4px; }
-.trust-row { display: flex; align-items: center; gap: 12px; margin-top: 30px; }
-.avatars { display: flex; }
-.avatars span {
-  width: 34px;
-  height: 34px;
-  margin-left: -7px;
-  display: grid;
-  place-items: center;
-  border: 2px solid var(--cream);
-  border-radius: 50%;
-  background: #d9c5a8;
-  font-size: 8px;
-  font-weight: 800;
-}
-.avatars span:first-child { margin-left: 0; background: #9fb7bd; }
-.avatars span:last-child { background: #f2a98d; }
-.stars { color: var(--coral); letter-spacing: 2px; font-size: 12px; }
-.trust-row small { display: block; margin-top: 3px; color: #777269; font-size: 11px; }
-
+.hero-note { margin: 30px 0 0; color: #777269; font-size: 12px; font-weight: 700; }
 .hero-art {
   height: 610px;
   position: relative;
@@ -463,12 +462,48 @@ em {
 .product-details ul { list-style: none; padding: 0; margin: 24px 0 30px; display: grid; gap: 12px; }
 .product-details li { font-size: 14px; font-weight: 700; }
 .product-details li span { color: var(--coral); margin-right: 8px; }
-.purchase-row { display: flex; align-items: center; gap: 18px; border-top: 1px solid var(--line); padding-top: 24px; }
-.price { min-width: 92px; display: flex; align-items: baseline; gap: 6px; }
-.price strong { font-family: "Manrope", sans-serif; font-size: 34px; }
-.price span { font-size: 9px; color: #777269; }
-.purchase-row .button { flex: 1; }
+.product-download-link { margin-top: 8px; }
 .secure-note { display: block; margin-top: 12px; color: #99938a; font-size: 10px; }
+
+.download-main { width: min(1180px, calc(100% - 48px)); min-height: calc(100vh - 224px); margin: auto; padding: 76px 0 84px; }
+.download-hero { max-width: 760px; margin-bottom: 38px; }
+.download-hero h1 { margin: 14px 0 18px; font-family: "Manrope", sans-serif; font-size: clamp(44px, 7vw, 72px); line-height: .98; letter-spacing: -.06em; }
+.download-hero > p { max-width: 630px; color: #625e57; font-size: 16px; line-height: 1.65; }
+.download-status { display: inline-flex; min-height: 42px; align-items: center; gap: 11px; margin-top: 12px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: #625e57; font-size: 13px; font-weight: 700; }
+.download-status[data-state="ready"] { border-color: #b7d2ca; color: #315e58; }
+.download-status[data-state="unverified"] { border-color: #e8d28f; color: #725b1c; }
+.download-spinner { width: 16px; height: 16px; flex: 0 0 16px; border: 2px solid var(--line); border-top-color: var(--coral); border-radius: 50%; animation: download-spin .8s linear infinite; }
+.download-spinner::after { content: ""; }
+.download-status[data-state="ready"] .download-spinner { display: grid; place-items: center; border: 0; animation: none; }
+.download-status[data-state="ready"] .download-spinner::after { content: "✓"; color: #315e58; font-size: 17px; font-weight: 800; }
+.download-status[data-state="unverified"] .download-spinner { border-color: transparent; animation: none; }
+.download-status[data-state="unverified"] .download-spinner::after { content: "!"; color: #725b1c; font-weight: 800; text-align: center; }
+@keyframes download-spin { to { transform: rotate(360deg); } }
+.download-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.download-card { display: flex; min-height: 360px; flex-direction: column; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); box-shadow: 4px 5px 0 rgba(24,24,27,.08); }
+.download-card-label { color: #777269; font-size: 9px; font-weight: 800; letter-spacing: .14em; }
+.download-card-icon { width: 46px; height: 46px; display: grid; place-items: center; margin: 22px 0 18px; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--yellow); font-family: "Manrope", sans-serif; font-size: 14px; font-weight: 800; }
+.download-card-icon-pink { background: var(--pink); }
+.download-card-icon-green { background: #b7d2ca; }
+.download-card h2 { margin: 0 0 10px; font-family: "Manrope", sans-serif; font-size: 21px; letter-spacing: -.035em; }
+.download-card > p:not(.file-status) { margin: 0; color: #777269; font-size: 13px; line-height: 1.6; }
+.file-status { margin: auto 0 14px; padding-top: 22px; color: #777269; font-size: 11px; }
+.file-status[data-state="ready"] { color: #315e58; font-weight: 800; }
+.file-status[data-state="unverified"] { color: #725b1c; }
+.download-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+.download-button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 14px; padding: 0 14px; border: 1px solid var(--ink); border-radius: 7px; font-size: 12px; font-weight: 800; }
+.download-button-primary { background: var(--yellow); }
+.download-button-primary:hover { background: #f0bc39; }
+.download-text-link { color: #625e57; font-size: 12px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.download-note { max-width: 760px; margin: 26px 0 0; color: #777269; font-size: 12px; line-height: 1.6; }
+.download-footer { min-height: 120px; }
+.download-footer > a:last-child { font-size: 13px; font-weight: 800; border-bottom: 1px solid var(--ink); }
+.not-found-page { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.not-found-panel { width: min(680px, 100%); padding: clamp(28px, 7vw, 64px); border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: 8px 8px 0 var(--line); }
+.not-found-code { display: block; margin-top: 54px; color: #777269; font-size: 10px; font-weight: 800; letter-spacing: .16em; }
+.not-found-panel h1 { margin: 12px 0; font-family: "Manrope", sans-serif; font-size: clamp(42px, 8vw, 68px); line-height: .98; letter-spacing: -.06em; }
+.not-found-panel > p { max-width: 480px; color: #625e57; line-height: 1.65; }
+.not-found-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; margin-top: 28px; }
 
 .faq { padding-top: 20px; }
 .faq-list { border-top: 1px solid var(--line); }
@@ -501,6 +536,7 @@ footer > a:last-child { font-size: 13px; font-weight: 800; border-bottom: 1px so
   .feature-large { grid-column: 1 / -1; }
   .product-details { padding: 40px 36px; }
   .gear-picks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .download-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 720px) {
@@ -544,13 +580,18 @@ footer > a:last-child { font-size: 13px; font-weight: 800; border-bottom: 1px so
   .product-cover { height: 420px; margin: 16px; }
   .product-cover > strong { font-size: 58px; }
   .product-details { padding: 34px 24px 40px; }
-  .purchase-row { flex-wrap: wrap; }
-  .purchase-row .button { flex-basis: 100%; }
+  .product-download-link { width: 100%; }
   .faq { padding-top: 0; padding-bottom: 70px; }
   footer { flex-direction: column; gap: 18px; text-align: center; }
+  .download-main { width: calc(100% - 32px); padding: 58px 0 68px; }
+  .download-grid { grid-template-columns: 1fr; }
+  .download-card { min-height: 330px; }
+  .download-footer { width: 100%; }
+  .not-found-actions { align-items: flex-start; flex-direction: column; gap: 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
+  .download-spinner { animation: none; }
 }
