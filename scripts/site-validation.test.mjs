@@ -73,6 +73,13 @@ test("download page exposes accessible status and direct file fallbacks", () => 
   }
 });
 
+test("Cloudflare download verification is configured for the live domain", () => {
+  const config = readSiteFile("assets/js/download-gate-config.js");
+  assert.match(config, /siteKey: "0x[A-Za-z0-9]+"/);
+  assert.match(config, /endpoint: "https:\/\/creator-vault-download-gate\.krishantlakmal\.workers\.dev\/download"/);
+  assert.match(privacy, /Cloudflare Turnstile protects the normal download flow/);
+});
+
 test("legal and contact pages are published with the supplied address", () => {
   assert.match(privacy, /<title>Privacy Policy \| Creator Vault<\/title>/);
   assert.match(privacy, /GitHub Pages/);

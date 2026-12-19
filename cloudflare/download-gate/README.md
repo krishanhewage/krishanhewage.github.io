@@ -1,30 +1,24 @@
 # Cloudflare download verification
 
-The downloads page can use Cloudflare Turnstile to slow automated downloads. The integration stays inactive until its site key, Worker URL, and Worker secret are configured.
+The downloads page uses a Cloudflare Turnstile widget and the `creator-vault-download-gate` Worker. The page submits the one-time token to the Worker; the Worker verifies it with Cloudflare and only proxies the three allowlisted downloads after successful verification.
 
-## Configure it
+The public site key and Worker endpoint are in `assets/js/download-gate-config.js`. The `TURNSTILE_SECRET` is stored as a Worker secret and must never be committed or shared in chat. The Turnstile widget is restricted to `listhubpro.wiki`. This setup works with Namecheap DNS; it does not require moving nameservers to Cloudflare.
 
-1. In Cloudflare, create a Turnstile widget for `listhubpro.wiki` and copy its **site key** and **secret key**.
-2. Deploy the Worker from the repository root. If Wrangler is not installed or signed in, install it and authenticate first:
+## Updating or redeploying
+
+1. Authenticate Wrangler if needed: `npx wrangler login`.
+2. Deploy the Worker from the repository root:
 
    ```powershell
-   npx wrangler login
-   npx wrangler secret put TURNSTILE_SECRET --config cloudflare/download-gate/wrangler.toml
    npx wrangler deploy --config cloudflare/download-gate/wrangler.toml
    ```
 
-   Enter the secret only at Wrangler's prompt. Never put it in this repository or send it in chat.
-3. Copy the Worker URL ending in `/download` and the Turnstile **site key** into `assets/js/download-gate-config.js`:
+3. If the Turnstile secret is rotated, update the Worker secret through the Cloudflare dashboard or run:
 
-   ```js
-   window.CREATOR_VAULT_DOWNLOAD_GATE = Object.freeze({
-     siteKey: "YOUR_PUBLIC_SITE_KEY",
-     endpoint: "https://YOUR-WORKER.workers.dev/download"
-   });
+   ```powershell
+   npx wrangler secret put TURNSTILE_SECRET --config cloudflare/download-gate/wrangler.toml
    ```
 
-4. Commit and deploy the updated config. Test each file on the live downloads page.
-
-The Worker verifies each single-use Turnstile token server-side and only accepts the three named downloads. Turnstile works with the domain's current Namecheap DNS; no nameserver change is required.
+   Enter the secret only at Wrangler's prompt. Never put it in this repository or send it in chat. If the public site key or Worker URL changes, update `assets/js/download-gate-config.js` and redeploy the site.
 
 This is bot friction, not private-file access control: the PDFs and ZIP are also publicly hosted by GitHub Pages and exist in the public repository. Anyone with a direct file or repository URL can bypass the challenge. To restrict access rather than deter casual automation, the assets must be moved out of the public repository and served from private storage such as a private R2 bucket.

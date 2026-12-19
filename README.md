@@ -6,7 +6,7 @@ This repository publishes the Creator Vault site on GitHub Pages. The homepage l
 
 The site includes search/social metadata, structured data, a generated sitemap, a social preview image, and a `robots.txt` sitemap reference. GitHub Actions builds the site and checks SEO metadata, affiliate tags, PDFs, and download links. The site uses `https://listhubpro.wiki` as its canonical host; keep `_config.yml`, page metadata, and the sitemap reference aligned. Verify the domain in Google Search Console and submit `/sitemap.xml`. Privacy, terms, and contact pages are available from the site footer. Analytics, advertising pixels, and social auto-posting are intentionally not enabled without the owner's accounts and privacy choices.
 
-The downloads page has an optional Cloudflare Turnstile verification gate. It remains inactive until configured; see [Cloudflare download verification](cloudflare/download-gate/README.md) for deployment instructions and the public-file limitation.
+The downloads page uses Cloudflare Turnstile and a Worker to verify visitors before serving files through the normal download buttons. See [Cloudflare download verification](cloudflare/download-gate/README.md) for deployment details and the public-file limitation.
 
 The homepage also includes a hand-picked creator-gear guide with Amazon Associates search links; it does not use a product API or display copied prices, ratings, or product images. See [Amazon affiliate gear links](docs/amazon-affiliate-picks.md) for the link and disclosure details.
 
