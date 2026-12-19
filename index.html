@@ -24,11 +24,12 @@
         <span>Creator Vault</span>
       </a>
       <div class="nav-links">
+        <a href="#creator-gear">Creator gear</a>
         <a href="#inside">What's inside</a>
         <a href="#results">Results</a>
         <a href="#faq">FAQ</a>
       </div>
-      <a class="nav-cta" href="#buy">Get the kit <span aria-hidden="true">↗</span></a>
+      <a class="nav-cta" href="#creator-gear">Explore gear <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
@@ -150,6 +151,38 @@
       </div>
     </section>
 
+    <section class="gear-section" id="creator-gear" aria-labelledby="gear-title">
+      <div class="gear-heading">
+        <div>
+          <span class="kicker">THE CREATOR TOOLKIT</span>
+          <h2 id="gear-title">Find tools for the work <em>you actually do.</em></h2>
+        </div>
+        <p>Search Amazon for gear that supports the Creator OS workflow: capture clear audio, make useful video, and keep your ideas organized.</p>
+      </div>
+
+      <div class="gear-search-panel">
+        <p class="gear-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
+        <form class="gear-search" id="amazon-search-form" data-api-endpoint="" role="search">
+          <label for="amazon-search-query">What are you building your setup for?</label>
+          <div class="gear-search-controls">
+            <input id="amazon-search-query" name="q" type="search" maxlength="120" placeholder="Try “USB microphone for recording”" autocomplete="off" required>
+            <button class="button button-primary" type="submit">Search Amazon <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+        <div class="gear-suggestions" aria-label="Popular creator gear searches">
+          <span>Explore:</span>
+          <button type="button" data-query="USB microphone for podcast recording">Audio</button>
+          <button type="button" data-query="webcam for video recording">Video</button>
+          <button type="button" data-query="LED key light for video calls">Lighting</button>
+          <button type="button" data-query="desk organizer for content planning">Planning desk</button>
+        </div>
+      </div>
+
+      <p class="gear-status" id="amazon-search-status" role="status" aria-live="polite">Search current Amazon listings to see products for your workflow.</p>
+      <div class="gear-results" id="amazon-search-results" aria-label="Amazon product search results"></div>
+      <p class="gear-price-note" id="amazon-search-price-note">Price and availability details will be timestamped after each live search. Check Amazon for current details.</p>
+    </section>
+
     <section class="product-section">
       <div class="product-card">
         <div class="product-cover">
@@ -203,7 +236,9 @@
   <footer>
     <a class="brand footer-brand" href="/"><span class="brand-mark">CV</span><span>Creator Vault</span></a>
     <p>Make better content. Build real momentum.</p>
+    <small class="footer-disclosure">As an Amazon Associate I earn from qualifying purchases.</small>
     <a href="/assets/downloads/creator-os-bundle.zip" download>Get the Creator OS</a>
   </footer>
+  <script src="/assets/js/amazon-search.js" defer></script>
 </body>
 </html>

@@ -277,6 +277,8 @@ exclude:
   - README.md
   - screenshot.png
   - docs/
+  - worker/
+  - wrangler.toml
 
 plugins:
   - jekyll-paginate

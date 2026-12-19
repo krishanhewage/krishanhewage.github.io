@@ -1,5 +1,9 @@
 # Beautiful Jekyll
 
+## Creator Vault website
+
+This repository now publishes the Creator Vault homepage and its original creator resources using GitHub Pages. The homepage includes live Amazon creator-gear search, served by a separate Cloudflare Worker so API credentials remain server-side. See [Amazon Creator Gear Search](docs/amazon-creators-api.md) for deployment, secrets, and testing instructions.
+
 [![Gem Version](https://badge.fury.io/rb/beautiful-jekyll-theme.svg)](https://badge.fury.io/rb/beautiful-jekyll-theme)
 
 > By [Dean Attali](https://deanattali.com) &middot; [Demo](https://beautifuljekyll.com/)
