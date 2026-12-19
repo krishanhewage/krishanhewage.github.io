@@ -12,7 +12,7 @@
 # Name of website
 title: Creator Vault
 description: A human-first creator workflow with practical prompts, planning resources, and tools for making better content.
-url: "https://krishanhewage.github.io"
+url: "https://listhubpro.wiki"
 baseurl: ""
 keywords: "creator workflow, content planning, creator resources, AI prompts, content strategy"
 
@@ -91,7 +91,7 @@ share-links-active:
 
 # How to display the link to your website in the footer
 # Remove this if you don't want a link in the footer
-url-pretty: "krishanhewage.github.io"
+url-pretty: "listhubpro.wiki"
 
 # Excerpt word length - Truncate the excerpt of each post on the feed page to the specified number of words
 excerpt_length: 50
@@ -274,7 +274,6 @@ defaults:
 # Exclude these files from production site
 exclude:
   - CHANGELOG.md
-  - CNAME
   - Gemfile
   - Gemfile.lock
   - LICENSE
