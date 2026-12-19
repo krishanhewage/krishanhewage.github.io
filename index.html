@@ -155,32 +155,57 @@
       <div class="gear-heading">
         <div>
           <span class="kicker">THE CREATOR TOOLKIT</span>
-          <h2 id="gear-title">Find tools for the work <em>you actually do.</em></h2>
+          <h2 id="gear-title">A thoughtful setup for <em>your next idea.</em></h2>
         </div>
-        <p>Search Amazon for gear that supports the Creator OS workflow: capture clear audio, make useful video, and keep your ideas organized.</p>
+        <p>Explore gear categories that pair with the Creator OS workflow—from recording clear audio to planning and backing up your work.</p>
       </div>
 
-      <div class="gear-search-panel">
-        <p class="gear-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
-        <form class="gear-search" id="amazon-search-form" data-api-endpoint="https://creator-vault-amazon-search.krishantlakmal.workers.dev/api/search" role="search">
-          <label for="amazon-search-query">What are you building your setup for?</label>
-          <div class="gear-search-controls">
-            <input id="amazon-search-query" name="q" type="search" maxlength="120" placeholder="Try “USB microphone for recording”" autocomplete="off" required>
-            <button class="button button-primary" type="submit">Search Amazon <span aria-hidden="true">→</span></button>
-          </div>
-        </form>
-        <div class="gear-suggestions" aria-label="Popular creator gear searches">
-          <span>Explore:</span>
-          <button type="button" data-query="USB microphone for podcast recording">Audio</button>
-          <button type="button" data-query="webcam for video recording">Video</button>
-          <button type="button" data-query="LED key light for video calls">Lighting</button>
-          <button type="button" data-query="desk organizer for content planning">Planning desk</button>
-        </div>
+      <p class="gear-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
+      <div class="gear-picks" aria-label="Creator gear categories">
+        <article class="gear-pick">
+          <span class="gear-pick-label">01 / AUDIO</span>
+          <div class="gear-pick-icon" aria-hidden="true">♫</div>
+          <h3>Clearer voiceovers</h3>
+          <p>Compare USB microphones for tutorials, voiceovers, and podcast-style recordings.</p>
+          <a class="gear-pick-link" href="https://www.amazon.com/s?k=USB+microphone+for+podcast+recording&amp;tag=citygreenscap-20" target="_blank" rel="sponsored nofollow noopener">Browse microphones <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="gear-pick">
+          <span class="gear-pick-label">02 / VIDEO</span>
+          <div class="gear-pick-icon" aria-hidden="true">▣</div>
+          <h3>Simple video setup</h3>
+          <p>Find webcams for recording lessons, walkthroughs, and video calls.</p>
+          <a class="gear-pick-link" href="https://www.amazon.com/s?k=webcam+for+video+recording&amp;tag=citygreenscap-20" target="_blank" rel="sponsored nofollow noopener">Browse webcams <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="gear-pick">
+          <span class="gear-pick-label">03 / LIGHTING</span>
+          <div class="gear-pick-icon" aria-hidden="true">✦</div>
+          <h3>Light your workspace</h3>
+          <p>Explore adjustable LED lights for a more consistent recording space.</p>
+          <a class="gear-pick-link" href="https://www.amazon.com/s?k=LED+video+light+for+content+creators&amp;tag=citygreenscap-20" target="_blank" rel="sponsored nofollow noopener">Browse video lights <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="gear-pick">
+          <span class="gear-pick-label">04 / STABILITY</span>
+          <div class="gear-pick-icon" aria-hidden="true">⌁</div>
+          <h3>Steadier phone shots</h3>
+          <p>Compare phone tripods and overhead mounts for hands-free filming.</p>
+          <a class="gear-pick-link" href="https://www.amazon.com/s?k=phone+tripod+overhead+mount+for+recording&amp;tag=citygreenscap-20" target="_blank" rel="sponsored nofollow noopener">Browse phone mounts <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="gear-pick">
+          <span class="gear-pick-label">05 / PLANNING</span>
+          <div class="gear-pick-icon" aria-hidden="true">▤</div>
+          <h3>A calmer planning desk</h3>
+          <p>Look for notebooks and desk organizers to keep ideas and plans close.</p>
+          <a class="gear-pick-link" href="https://www.amazon.com/s?k=content+planning+notebook+desk+organizer&amp;tag=citygreenscap-20" target="_blank" rel="sponsored nofollow noopener">Browse planning tools <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="gear-pick">
+          <span class="gear-pick-label">06 / BACKUP</span>
+          <div class="gear-pick-icon" aria-hidden="true">▧</div>
+          <h3>Keep projects backed up</h3>
+          <p>Compare portable storage options for video files and working drafts.</p>
+          <a class="gear-pick-link" href="https://www.amazon.com/s?k=portable+external+SSD+for+video+files&amp;tag=citygreenscap-20" target="_blank" rel="sponsored nofollow noopener">Browse storage <span aria-hidden="true">↗</span></a>
+        </article>
       </div>
-
-      <p class="gear-status" id="amazon-search-status" role="status" aria-live="polite">Search current Amazon listings to see products for your workflow.</p>
-      <div class="gear-results" id="amazon-search-results" aria-label="Amazon product search results"></div>
-      <p class="gear-price-note" id="amazon-search-price-note">Price and availability details will be timestamped after each live search. Check Amazon for current details.</p>
+      <p class="gear-price-note">These links open Amazon search results. Prices, product details, and availability are shown by Amazon and may change.</p>
     </section>
 
     <section class="product-section">
@@ -239,6 +264,5 @@
     <small class="footer-disclosure">As an Amazon Associate I earn from qualifying purchases.</small>
     <a href="/assets/downloads/creator-os-bundle.zip" download>Get the Creator OS</a>
   </footer>
-  <script src="/assets/js/amazon-search.js" defer></script>
 </body>
 </html>

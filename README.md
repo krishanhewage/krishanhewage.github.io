@@ -2,7 +2,7 @@
 
 ## Creator Vault website
 
-This repository now publishes the Creator Vault homepage and its original creator resources using GitHub Pages. The homepage includes live Amazon creator-gear search, served by a separate Cloudflare Worker so API credentials remain server-side. See [Amazon Creator Gear Search](docs/amazon-creators-api.md) for deployment, secrets, and testing instructions.
+This repository publishes the Creator Vault homepage and its original creator resources using GitHub Pages. The homepage includes a hand-picked creator-gear guide with Amazon Associates search links; it does not use a product API or display copied prices, ratings, or product images. See [Amazon affiliate gear links](docs/amazon-affiliate-picks.md) for the link and disclosure details.
 
 [![Gem Version](https://badge.fury.io/rb/beautiful-jekyll-theme.svg)](https://badge.fury.io/rb/beautiful-jekyll-theme)
 
