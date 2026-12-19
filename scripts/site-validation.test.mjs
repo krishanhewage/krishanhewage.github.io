@@ -13,8 +13,8 @@ const downloads = readSiteFile("downloads/index.html");
 test("homepage has complete share and search metadata", () => {
   assert.match(home, /<title>[^<]+<\/title>/);
   assert.match(home, /<meta name="description" content="[^"]{50,160}">/);
-  assert.match(home, /<link rel="canonical" href="https:\/\/krishanhewage\.github\.io\/">/);
-  assert.match(home, /<meta property="og:image" content="https:\/\/krishanhewage\.github\.io\/assets\/img\/creator-vault-social-card\.png">/);
+  assert.match(home, /<link rel="canonical" href="https:\/\/listhubpro\.wiki\/">/);
+  assert.match(home, /<meta property="og:image" content="https:\/\/listhubpro\.wiki\/assets\/img\/creator-vault-social-card\.png">/);
   assert.match(home, /<meta name="twitter:card" content="summary_large_image">/);
 
   const schema = home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
@@ -41,8 +41,8 @@ test("affiliate recommendations are disclosed and use the registered tag", () =>
 test("download page exposes accessible status and direct file fallbacks", () => {
   assert.match(downloads, /<title>Creator downloads \| Creator Vault<\/title>/);
   assert.match(downloads, /<meta name="description" content="[^"]{50,160}">/);
-  assert.match(downloads, /<link rel="canonical" href="https:\/\/krishanhewage\.github\.io\/downloads\/">/);
-  assert.match(downloads, /<meta property="og:image" content="https:\/\/krishanhewage\.github\.io\/assets\/img\/creator-vault-social-card\.png">/);
+  assert.match(downloads, /<link rel="canonical" href="https:\/\/listhubpro\.wiki\/downloads\/">/);
+  assert.match(downloads, /<meta property="og:image" content="https:\/\/listhubpro\.wiki\/assets\/img\/creator-vault-social-card\.png">/);
   const schema = downloads.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(schema, "download page JSON-LD is present");
   assert.equal(JSON.parse(schema[1])["@type"], "CollectionPage");
@@ -64,7 +64,7 @@ test("download page exposes accessible status and direct file fallbacks", () => 
   for (const file of ["creator-os-guide.html", "creator-growth-kit.html"]) {
     const guide = readSiteFile(`assets/downloads/${file}`);
     assert.match(guide, /<meta name="description" content="[^"]{50,160}">/);
-    assert.ok(guide.includes(`<link rel="canonical" href="https://krishanhewage.github.io/assets/downloads/${file}">`));
+    assert.ok(guide.includes(`<link rel="canonical" href="https://listhubpro.wiki/assets/downloads/${file}">`));
   }
 });
 
@@ -88,13 +88,14 @@ test("published PDFs and archives are real, non-empty files", () => {
 test("robots, sitemap, share art, and production exclusions are configured", () => {
   const robots = readSiteFile("robots.txt");
   assert.match(robots, /User-agent: \*/);
-  assert.match(robots, /Sitemap: https:\/\/krishanhewage\.github\.io\/sitemap\.xml/);
+  assert.match(robots, /Sitemap: https:\/\/listhubpro\.wiki\/sitemap\.xml/);
+  assert.equal(readSiteFile("CNAME").trim(), "listhubpro.wiki");
 
   const sitemap = path.join(siteRoot, "sitemap.xml");
   if (process.env.SITE_ROOT) {
     assert.ok(existsSync(sitemap), "Jekyll generated the sitemap");
     const sitemapContents = readFileSync(sitemap, "utf8");
-    assert.match(sitemapContents, /https:\/\/krishanhewage\.github\.io\/downloads\//);
+    assert.match(sitemapContents, /https:\/\/listhubpro\.wiki\/downloads\//);
     assert.doesNotMatch(sitemapContents, /aboutme|flake-it-till-you-make-it|sample-markdown/);
     assert.equal(existsSync(path.join(siteRoot, "aboutme/index.html")), false);
   }
@@ -110,7 +111,7 @@ test("robots, sitemap, share art, and production exclusions are configured", () 
   assert.equal(icon.readUInt32BE(20), 180);
 
   const config = readFileSync(path.join(projectRoot, "_config.yml"), "utf8");
-  assert.match(config, /url: "https:\/\/krishanhewage\.github\.io"/);
+  assert.match(config, /url: "https:\/\/listhubpro\.wiki"/);
   assert.match(config, /jekyll-sitemap/);
   assert.match(config, /- _posts\//);
   assert.match(config, /- aboutme\.md/);
