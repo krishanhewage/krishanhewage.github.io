@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#18181b"/>
+  <circle cx="1030" cy="180" r="240" fill="#ffb4c8"/>
+  <circle cx="1030" cy="180" r="190" fill="#f4c95d"/>
+  <circle cx="1030" cy="180" r="138" fill="#ff6846"/>
+  <circle cx="1030" cy="180" r="84" fill="#18181b"/>
+  <rect x="72" y="74" width="68" height="68" rx="34" fill="#f4c95d" stroke="#fffdf9" stroke-width="3"/>
+  <text x="106" y="119" text-anchor="middle" fill="#18181b" font-family="Arial, sans-serif" font-size="22" font-weight="700">CV</text>
+  <text x="164" y="118" fill="#fffdf9" font-family="Arial, sans-serif" font-size="28" font-weight="700">CREATOR VAULT</text>
+  <text x="72" y="310" fill="#fffdf9" font-family="Arial, sans-serif" font-size="72" font-weight="700">Make content</text>
+  <text x="72" y="397" fill="#f4c95d" font-family="Arial, sans-serif" font-size="72" font-weight="700">a repeatable</text>
+  <text x="72" y="484" fill="#ffb4c8" font-family="Arial, sans-serif" font-size="72" font-weight="700">system.</text>
+  <text x="76" y="560" fill="#d5d1ca" font-family="Arial, sans-serif" font-size="24">RESEARCH  ·  CREATE  ·  LEARN</text>
+</svg>

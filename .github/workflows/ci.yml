@@ -11,8 +11,15 @@ jobs:
         with:
           ruby-version: "3.3"
           bundler-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - name: Build the site
         env:
           PAGES_REPO_NWO: ${{ github.repository }}
         run: |
           bundle exec jekyll build --future
+      - name: Validate site metadata, links, and downloads
+        env:
+          SITE_ROOT: _site
+        run: node --test scripts/site-validation.test.mjs
