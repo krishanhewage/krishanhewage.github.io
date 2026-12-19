@@ -150,6 +150,37 @@ test("trims surrounding whitespace from the US tracking ID", async () => {
   assert.equal((await response.json()).items[0].detailPageUrl, "https://www.amazon.com/dp/B012345678?tag=creatorvault-20");
 });
 
+test("reports Amazon authentication status without returning upstream response details", async () => {
+  const response = await handleSearchRequest(
+    request("https://worker.example/api/search?q=webcam"),
+    configuredEnv(),
+    async () => new Response("sensitive upstream response", { status: 401 })
+  );
+  const body = await response.json();
+
+  assert.equal(response.status, 502);
+  assert.equal(body.error, "Amazon authentication failed (HTTP 401). Check the Creators API Client ID and Client Secret.");
+  assert.equal(JSON.stringify(body).includes("sensitive upstream response"), false);
+});
+
+test("reports Amazon catalog authorization status without returning upstream response details", async () => {
+  const response = await handleSearchRequest(
+    request("https://worker.example/api/search?q=webcam"),
+    configuredEnv(),
+    async (url) => {
+      if (String(url).includes("/auth/o2/token")) {
+        return Response.json({ access_token: "unit-test-token", expires_in: 3600 });
+      }
+      return new Response("sensitive upstream response", { status: 403 });
+    }
+  );
+  const body = await response.json();
+
+  assert.equal(response.status, 502);
+  assert.equal(body.error, "Amazon Creators API search failed (HTTP 403). Check that US marketplace access is enabled.");
+  assert.equal(JSON.stringify(body).includes("sensitive upstream response"), false);
+});
+
 test("adds CORS headers to successful preflight requests", async () => {
   const response = await handleSearchRequest(
     request("https://worker.example/api/search", origin, "OPTIONS"),
