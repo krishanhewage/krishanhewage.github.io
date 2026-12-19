@@ -277,8 +277,6 @@ exclude:
   - README.md
   - screenshot.png
   - docs/
-  - worker/
-  - wrangler.toml
   - vendor/
 
 plugins:
