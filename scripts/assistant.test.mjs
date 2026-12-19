@@ -147,3 +147,44 @@ test("Workbench reports Groq usage limits without exposing provider response det
   assert.match(get("assistant-error").textContent, /rate limit or usage limit/);
   assert.doesNotMatch(get("assistant-error").textContent, /private provider detail|gsk_test_key/);
 });
+
+test("Workbench keeps the key on a Groq 403 and shows a redacted permission detail", async () => {
+  const key = "gsk_test_private_key";
+  const workbench = createWorkbench(async () => ({
+    ok: false,
+    status: 403,
+    json: async () => ({ error: { message: `Model access denied for ${key}` } })
+  }));
+  const get = (id) => workbench.elements.get(`#${id}`);
+  get("groq-api-key").value = key;
+  get("set-api-key").click();
+  get("message-input").value = "Hello";
+  get("message-input").dispatchEvent(new Event("input"));
+  get("composer").submit();
+  await settle();
+
+  assert.match(get("assistant-error").textContent, /403 Forbidden/);
+  assert.match(get("assistant-error").textContent, /Model access denied for \[redacted\]/);
+  assert.doesNotMatch(get("assistant-error").textContent, /gsk_test_private_key/);
+  assert.equal(workbench.sessionValues.get("creator-vault-workbench-groq-key"), key);
+  assert.equal(get("clear-api-key").hidden, false);
+});
+
+test("Workbench clears a key rejected with Groq 401", async () => {
+  const workbench = createWorkbench(async () => ({
+    ok: false,
+    status: 401,
+    json: async () => ({ error: { message: "Invalid API key" } })
+  }));
+  const get = (id) => workbench.elements.get(`#${id}`);
+  get("groq-api-key").value = "gsk_invalid_key";
+  get("set-api-key").click();
+  get("message-input").value = "Hello";
+  get("message-input").dispatchEvent(new Event("input"));
+  get("composer").submit();
+  await settle();
+
+  assert.match(get("assistant-error").textContent, /401 Unauthorized/);
+  assert.equal(workbench.sessionValues.has("creator-vault-workbench-groq-key"), false);
+  assert.equal(get("clear-api-key").hidden, true);
+});

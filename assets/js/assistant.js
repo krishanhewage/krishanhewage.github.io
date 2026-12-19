@@ -211,12 +211,19 @@
       });
       const payload = await response.json().catch(() => null);
       if (!response.ok) {
-        if (response.status === 401 || response.status === 403) {
+        if (response.status === 401) {
           keyRejected = true;
           apiKey = "";
           clearStoredApiKey();
           updateApiKeyControls();
-          throw new Error("Groq did not accept this API key or it lacks permission. Check the key in Groq Console and enter it again.");
+          throw new Error("Groq returned HTTP 401 Unauthorized. The key may be invalid, expired, or revoked; check it in Groq Console and enter it again.");
+        }
+        if (response.status === 403) {
+          const providerMessage = payload?.error?.message;
+          const safeMessage = typeof providerMessage === "string"
+            ? providerMessage.split(apiKey).join("[redacted]").slice(0, 240)
+            : "";
+          throw new Error(`Groq returned HTTP 403 Forbidden. This usually means the key or account is not permitted to use this resource; the key has been kept. Check Groq Console permissions.${safeMessage ? ` Provider detail: ${safeMessage}` : ""}`);
         }
         if (response.status === 429) {
           throw new Error("Groq rate limit or usage limit reached. Check your account limits and billing settings in Groq Console.");
