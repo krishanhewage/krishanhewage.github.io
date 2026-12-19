@@ -99,15 +99,16 @@ test("AI Workbench accepts a visitor Groq key and explains direct API use", () =
   assert.match(assistant, /https:\/\/api\.groq\.com\/openai\/v1\/chat\/completions/);
   assert.match(assistant, /Authorization/);
   assert.match(assistant, /openai\/gpt-oss-120b/);
-  assert.doesNotMatch(assistant, /sessionStorage|apiKey\s*[,}]\s*JSON\.stringify\(state\)/);
+  assert.match(assistant, /sessionStorage/);
+  assert.doesNotMatch(assistant, /apiKey\s*[,}]\s*JSON\.stringify\(state\)/);
   assert.match(privacy, /AI Workbench saves conversations in your browser's local storage/);
   assert.match(privacy, /sent directly from your browser to Groq's API/);
-  assert.match(privacy, /not saved with chats or in browser storage/);
+  assert.match(privacy, /not saved with chats or in local storage/);
   assert.match(privacy, /currently has per-token pricing/);
   assert.match(terms, /AI Workbench can produce inaccurate/);
   assert.match(terms, /any charges or limits applied by Groq/);
   const setup = readFileSync(path.join(projectRoot, "docs/ai-workbench.md"), "utf8");
-  assert.match(setup, /key is held in JavaScript memory only/);
+  assert.match(setup, /stored in this tab's `sessionStorage`/);
   assert.match(setup, /charges may apply/);
 });
 

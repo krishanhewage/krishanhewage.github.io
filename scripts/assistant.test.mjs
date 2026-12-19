@@ -5,7 +5,7 @@ import vm from "node:vm";
 
 const script = readFileSync(new URL("../assets/js/assistant.js", import.meta.url), "utf8");
 
-function createWorkbench(fetch) {
+function createWorkbench(fetch, sessionValues = new Map()) {
   const elements = new Map();
   const makeElement = () => {
     const listeners = new Map();
@@ -59,22 +59,28 @@ function createWorkbench(fetch) {
     getItem: (key) => saved.get(key) ?? null,
     setItem: (key, value) => saved.set(key, value)
   };
+  const sessionStorage = {
+    getItem: (key) => sessionValues.get(key) ?? null,
+    setItem: (key, value) => sessionValues.set(key, value),
+    removeItem: (key) => sessionValues.delete(key)
+  };
 
   vm.runInNewContext(script, {
     document,
     Event,
     fetch,
     localStorage,
+    sessionStorage,
     window: {}
   });
-  return { elements, localStorage };
+  return { elements, localStorage, sessionValues };
 }
 
 function settle() {
   return new Promise((resolve) => setTimeout(resolve, 0));
 }
 
-test("Workbench sends Groq requests with the in-memory key, not in chat storage", async () => {
+test("Workbench accepts Enter and keeps the key in this tab, not in chat storage", async () => {
   let requestUrl;
   let requestOptions;
   const workbench = createWorkbench(async (url, options) => {
@@ -89,7 +95,12 @@ test("Workbench sends Groq requests with the in-memory key, not in chat storage"
   const get = (id) => workbench.elements.get(`#${id}`);
   const key = "gsk_test_private_key";
   get("groq-api-key").value = key;
-  get("set-api-key").click();
+  get("groq-api-key").dispatchEvent({
+    type: "keydown",
+    key: "Enter",
+    preventDefault() {}
+  });
+  assert.equal(workbench.sessionValues.get("creator-vault-workbench-groq-key"), key);
 
   get("message-input").value = "Help me plan.";
   get("message-input").dispatchEvent(new Event("input"));
@@ -106,11 +117,17 @@ test("Workbench sends Groq requests with the in-memory key, not in chat storage"
   assert.doesNotMatch(savedChats, /gsk_test_private_key/);
   assert.match(savedChats, /Help me plan\./);
 
+  const reloaded = createWorkbench(async () => {}, workbench.sessionValues);
+  assert.equal(reloaded.elements.get("#groq-api-key").hidden, true);
+  assert.equal(reloaded.elements.get("#clear-api-key").hidden, false);
+  assert.match(reloaded.elements.get("#api-key-status").textContent, /session storage/);
+
   get("clear-api-key").click();
+  assert.equal(workbench.sessionValues.has("creator-vault-workbench-groq-key"), false);
   get("message-input").value = "Another message";
   get("message-input").dispatchEvent(new Event("input"));
   assert.equal(get("send-button").disabled, true);
-  assert.equal(get("api-key-status").textContent.includes("never saved"), true);
+  assert.match(get("api-key-status").textContent, /never saved with chats or in local storage/);
 });
 
 test("Workbench reports Groq usage limits without exposing provider response details", async () => {

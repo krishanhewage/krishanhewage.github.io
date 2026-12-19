@@ -79,8 +79,8 @@
         <div class="connection-card-icon" aria-hidden="true">↗</div>
         <div class="connection-card-copy">
           <h3 id="connection-title">Add your Groq API key</h3>
-          <p id="connection-description">Enter a key you created in Groq Console. The key stays in this page's memory and is sent directly to Groq.</p>
-          <p class="access-warning" id="api-key-warning">Your key is sent to Groq and is not saved in browser storage or chat history. While this page is open, its scripts, browser extensions, and developer tools may access the key. The selected model currently has token pricing; charges may apply. Check your Groq account limits and billing first.</p>
+          <p id="connection-description">Enter a key you created in Groq Console. It is saved only for this browser tab and sent directly to Groq.</p>
+          <p class="access-warning" id="api-key-warning">Your key is saved only in this tab's session storage, not in local storage or chat history. While this page is open, its scripts, browser extensions, and developer tools may access the key. The selected model currently has token pricing; charges may apply. Check your Groq account limits and billing first.</p>
           <div class="access-controls">
             <label for="groq-api-key">Your Groq API key</label>
             <div class="access-entry">
@@ -88,13 +88,13 @@
               <button id="set-api-key" type="button">Use key</button>
               <button id="clear-api-key" type="button" hidden>Clear key</button>
             </div>
-            <p class="access-status" id="api-key-status">Your key is never saved in browser storage or chat history.</p>
+            <p class="access-status" id="api-key-status">Your key is saved only in this tab's session storage, never in local storage or chat history.</p>
           </div>
           <details class="setup-details" id="setup-details">
             <summary>How to connect</summary>
             <ol>
               <li>Create your own API key in <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Groq Console</a>.</li>
-              <li>Paste the key above and select <strong>Use key</strong>. It remains only in this page's memory and is cleared when you clear it, reload, or leave.</li>
+              <li>Paste the key above and select <strong>Use key</strong> or press Enter. It remains in this tab's session storage across reloads and is cleared when you select <strong>Clear key</strong> or close the tab.</li>
               <li>The selected model is <code>openai/gpt-oss-120b</code>. Groq currently lists usage at $0.33 per million input tokens and $0.71 per million output tokens. Any free usage, limits, and prices can change; check your Groq account before using it, as charges may apply.</li>
             </ol>
             <p>Use a dedicated key with account limits, avoid shared devices, and clear it when finished. Do not enter a key you cannot safely expose to this browser session.</p>
@@ -145,7 +145,7 @@
           </button>
         </div>
       </form>
-      <p class="privacy-note">Chats are saved in this browser and sent to Groq when you submit. Your API key is not saved. Don't share confidential information. <a href="/privacy/">Privacy details</a></p>
+      <p class="privacy-note">Chats are saved in this browser and sent to Groq when you submit. Your API key is not saved with chats or in local storage. Don't share confidential information. <a href="/privacy/">Privacy details</a></p>
     </section>
   </main>
 

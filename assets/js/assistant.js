@@ -2,6 +2,7 @@
   "use strict";
 
   const STORAGE_KEY = "creator-vault-workbench-v1";
+  const API_KEY_SESSION_STORAGE_KEY = "creator-vault-workbench-groq-key";
   const API_URL = "https://api.groq.com/openai/v1/chat/completions";
   const MODEL = "openai/gpt-oss-120b";
   const MAX_HISTORY_MESSAGES = 12;
@@ -68,6 +69,14 @@
   const state = loadState();
   let sending = false;
   let apiKey = "";
+  let canStoreApiKey = true;
+
+  try {
+    apiKey = sessionStorage.getItem(API_KEY_SESSION_STORAGE_KEY) || "";
+  } catch (error) {
+    canStoreApiKey = false;
+    console.warn("Could not read the Workbench API key for this tab.", error);
+  }
 
   function currentConversation() {
     return state.conversations.find((chat) => chat.id === state.selectedId);
@@ -205,6 +214,7 @@
         if (response.status === 401 || response.status === 403) {
           keyRejected = true;
           apiKey = "";
+          clearStoredApiKey();
           updateApiKeyControls();
           throw new Error("Groq did not accept this API key or it lacks permission. Check the key in Groq Console and enter it again.");
         }
@@ -260,9 +270,21 @@
     elements.clearApiKeyButton.hidden = !apiKey;
     elements.apiKeyInput.hidden = Boolean(apiKey);
     elements.apiKeyStatus.textContent = apiKey
-      ? "Your key is held in this page's memory only. Clear it when you are done; it is sent directly to Groq with each request."
-      : "Your key is never saved in browser storage or chat history. It is cleared when you leave or reload this page.";
+      ? canStoreApiKey
+        ? "Your key is saved in this tab's session storage only, not with chats or in local storage. Clear it when finished."
+        : "Your key is held only in this page's memory because tab storage is unavailable. It is cleared when you leave or reload."
+      : "Use key or press Enter to save it in this tab only. It is never saved with chats or in local storage.";
     updateSendButton();
+  }
+
+  function clearStoredApiKey() {
+    try {
+      sessionStorage.removeItem(API_KEY_SESSION_STORAGE_KEY);
+      canStoreApiKey = true;
+    } catch (error) {
+      canStoreApiKey = false;
+      console.warn("Could not clear the Workbench API key for this tab.", error);
+    }
   }
 
   elements.newChat.addEventListener("click", startNewConversation);
@@ -316,15 +338,32 @@
       return;
     }
     apiKey = enteredKey;
+    try {
+      sessionStorage.setItem(API_KEY_SESSION_STORAGE_KEY, apiKey);
+      canStoreApiKey = true;
+    } catch (error) {
+      canStoreApiKey = false;
+      console.warn("Could not save the Workbench API key for this tab.", error);
+    }
     elements.apiKeyInput.value = "";
     clearError();
     document.querySelector("#connection-title").textContent = "Connected to Groq";
     elements.connectionDescription.textContent = "Your messages go directly from this browser to Groq using your API key.";
     setConnectionState("API key ready", "ready");
     updateApiKeyControls();
+    if (!canStoreApiKey) {
+      showError("This tab could not save the key. It will work until you reload or leave this page, but will not be restored.");
+    }
+  });
+  elements.apiKeyInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      elements.setApiKeyButton.click();
+    }
   });
   elements.clearApiKeyButton.addEventListener("click", () => {
     apiKey = "";
+    clearStoredApiKey();
     clearError();
     document.querySelector("#connection-title").textContent = "Add your Groq API key";
     elements.connectionDescription.textContent = "Enter a key you created in Groq Console. The key stays in this page's memory and is sent directly to Groq.";
@@ -332,7 +371,14 @@
     updateApiKeyControls();
   });
 
-  setConnectionState("API key needed", "");
+  if (apiKey) {
+    document.querySelector("#connection-title").textContent = "Groq API key ready";
+    elements.connectionDescription.textContent = "Your key is saved for this tab and sent directly to Groq when you submit a message.";
+    setConnectionState("API key ready", "ready");
+  } else {
+    document.querySelector("#connection-title").textContent = "Add your Groq API key";
+    setConnectionState("API key needed", "");
+  }
   updateApiKeyControls();
   render();
 })();

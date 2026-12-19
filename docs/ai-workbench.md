@@ -6,9 +6,9 @@ The static `/workbench/` page sends chat completions directly to Groq's OpenAI-c
 
 1. Create a key in [Groq Console](https://console.groq.com/keys).
 2. Open `/workbench/`, paste the key, and select **Use key**.
-3. The page uses model `openai/gpt-oss-120b`. Select **Clear key** when finished; the key is also cleared when the page is reloaded or closed.
+3. The page uses model `openai/gpt-oss-120b`. Select **Clear key** when finished; the key is also cleared when the tab is closed.
 
-The API key is held in JavaScript memory only. It is not written to `localStorage`, `sessionStorage`, conversation history, or application logs. It is sent directly to `https://api.groq.com/openai/v1/chat/completions` in the Authorization header with each request. Because this runs in a browser, scripts loaded on the page, browser extensions, and developer tools may access the key while the page is open. Use a dedicated key with account limits, avoid shared devices, and do not enter a key you cannot safely expose to this browser session.
+The API key is stored in this tab's `sessionStorage`, so it survives page reloads but is cleared when the tab closes or you select **Clear key**. It is not written to `localStorage`, conversation history, or application logs. It is sent directly to `https://api.groq.com/openai/v1/chat/completions` in the Authorization header with each request. Because this runs in a browser, scripts loaded on the page, browser extensions, and developer tools may access the key while the page is open. Use a dedicated key with account limits, avoid shared devices, and do not enter a key you cannot safely expose to this browser session.
 
 Conversation history continues to be stored in this browser's local storage and is sent to Groq as context when you submit a message. Do not send sensitive or confidential information.
 
