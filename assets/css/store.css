@@ -571,6 +571,7 @@ footer > a:last-child { font-size: 13px; font-weight: 800; border-bottom: 1px so
   .feature-grid { grid-template-columns: 1fr; }
   .feature-large { grid-column: auto; }
   .feature-card { min-height: 350px; }
+  .feature-publishing .week-dots { position: static; margin-top: 20px; }
   .results { padding: 68px 16px; }
   .results-panel { grid-template-columns: 1fr; gap: 38px; }
   .check-grid { border-left: 0; }
