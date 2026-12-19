@@ -98,7 +98,7 @@ test("searches the US catalog and returns only safe affiliate product fields", a
   assert.equal(JSON.stringify(body).includes("test-secret"), false);
 });
 
-test("returns a configuration error without exposing secrets or calling upstream", async () => {
+test("reports a missing US tracking ID without exposing secrets or calling upstream", async () => {
   let calls = 0;
   const response = await handleSearchRequest(
     request("https://worker.example/api/search?q=webcam"),
@@ -108,7 +108,46 @@ test("returns a configuration error without exposing secrets or calling upstream
 
   assert.equal(response.status, 503);
   assert.equal(calls, 0);
-  assert.equal((await response.json()).error, "Amazon product search is not configured yet.");
+  assert.equal((await response.json()).error, "The Amazon US tracking ID is missing or invalid. Use the plain tracking ID from Amazon Associates.");
+});
+
+test("reports missing Creators API credentials without exposing secret values", async () => {
+  let calls = 0;
+  const response = await handleSearchRequest(
+    request("https://worker.example/api/search?q=webcam"),
+    configuredEnv({ CREATORS_API_CLIENT_SECRET: "" }),
+    async () => { calls += 1; }
+  );
+
+  assert.equal(response.status, 503);
+  assert.equal(calls, 0);
+  assert.equal((await response.json()).error, "Amazon Creators API client credentials are missing. Check the client ID and client secret Worker secrets.");
+});
+
+test("trims surrounding whitespace from the US tracking ID", async () => {
+  const env = configuredEnv({ AMAZON_ASSOCIATE_TAG: "  creatorvault-20  " });
+  const fakeFetch = async (url) => {
+    if (String(url).includes("/auth/o2/token")) {
+      return Response.json({ access_token: "unit-test-token", expires_in: 3600 });
+    }
+    return Response.json({
+      searchResult: {
+        items: [{
+          asin: "b012345678",
+          detailPageURL: "https://www.amazon.com/dp/B012345678?tag=creatorvault-20",
+          itemInfo: { title: { displayValue: "Studio microphone" } }
+        }]
+      }
+    });
+  };
+  const response = await handleSearchRequest(
+    request("https://worker.example/api/search?q=webcam"),
+    env,
+    fakeFetch
+  );
+
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).items[0].detailPageUrl, "https://www.amazon.com/dp/B012345678?tag=creatorvault-20");
 });
 
 test("adds CORS headers to successful preflight requests", async () => {
