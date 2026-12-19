@@ -1,0 +1,132 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import vm from "node:vm";
+
+const script = readFileSync(new URL("../assets/js/assistant.js", import.meta.url), "utf8");
+
+function createWorkbench(fetch) {
+  const elements = new Map();
+  const makeElement = () => {
+    const listeners = new Map();
+    const classes = new Set();
+    return {
+      children: [],
+      dataset: {},
+      disabled: false,
+      hidden: false,
+      scrollHeight: 40,
+      scrollTop: 0,
+      style: {},
+      value: "",
+      classList: {
+        add: (...names) => names.forEach((name) => classes.add(name)),
+        remove: (...names) => names.forEach((name) => classes.delete(name)),
+        toggle: (name, force) => {
+          if (force === undefined ? !classes.has(name) : force) classes.add(name);
+          else classes.delete(name);
+        }
+      },
+      addEventListener: (type, listener) => listeners.set(type, listener),
+      append(...children) {
+        this.children.push(...children);
+      },
+      click() {
+        if (!this.disabled) listeners.get("click")?.({ preventDefault() {} });
+      },
+      dispatchEvent: (event) => listeners.get(event.type)?.(event),
+      focus() {},
+      replaceChildren() {
+        this.children = [];
+      },
+      setAttribute() {},
+      submit(event = { preventDefault() {} }) {
+        listeners.get("submit")?.(event);
+      }
+    };
+  };
+  const byId = (selector) => {
+    if (!elements.has(selector)) elements.set(selector, makeElement());
+    return elements.get(selector);
+  };
+  const document = {
+    createElement: makeElement,
+    querySelector: byId,
+    querySelectorAll: () => []
+  };
+  const saved = new Map();
+  const localStorage = {
+    getItem: (key) => saved.get(key) ?? null,
+    setItem: (key, value) => saved.set(key, value)
+  };
+
+  vm.runInNewContext(script, {
+    document,
+    Event,
+    fetch,
+    localStorage,
+    window: {}
+  });
+  return { elements, localStorage };
+}
+
+function settle() {
+  return new Promise((resolve) => setTimeout(resolve, 0));
+}
+
+test("Workbench sends Groq requests with the in-memory key, not in chat storage", async () => {
+  let requestUrl;
+  let requestOptions;
+  const workbench = createWorkbench(async (url, options) => {
+    requestUrl = url;
+    requestOptions = options;
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({ choices: [{ message: { content: "A clear next step." } }] })
+    };
+  });
+  const get = (id) => workbench.elements.get(`#${id}`);
+  const key = "gsk_test_private_key";
+  get("groq-api-key").value = key;
+  get("set-api-key").click();
+
+  get("message-input").value = "Help me plan.";
+  get("message-input").dispatchEvent(new Event("input"));
+  get("composer").submit();
+  await settle();
+
+  assert.equal(requestUrl, "https://api.groq.com/openai/v1/chat/completions");
+  assert.equal(requestOptions.headers.Authorization, `Bearer ${key}`);
+  assert.deepEqual(JSON.parse(requestOptions.body), {
+    model: "openai/gpt-oss-120b",
+    messages: [{ role: "user", content: "Help me plan." }]
+  });
+  const savedChats = workbench.localStorage.getItem("creator-vault-workbench-v1");
+  assert.doesNotMatch(savedChats, /gsk_test_private_key/);
+  assert.match(savedChats, /Help me plan\./);
+
+  get("clear-api-key").click();
+  get("message-input").value = "Another message";
+  get("message-input").dispatchEvent(new Event("input"));
+  assert.equal(get("send-button").disabled, true);
+  assert.equal(get("api-key-status").textContent.includes("never saved"), true);
+});
+
+test("Workbench reports Groq usage limits without exposing provider response details", async () => {
+  const workbench = createWorkbench(async () => ({
+    ok: false,
+    status: 429,
+    json: async () => ({ error: { message: "private provider detail" } })
+  }));
+  const get = (id) => workbench.elements.get(`#${id}`);
+  get("groq-api-key").value = "gsk_test_key";
+  get("set-api-key").click();
+  get("message-input").value = "Hello";
+  get("message-input").dispatchEvent(new Event("input"));
+  get("composer").submit();
+  await settle();
+
+  assert.match(get("assistant-error").textContent, /rate limit or usage limit/);
+  assert.doesNotMatch(get("assistant-error").textContent, /private provider detail|gsk_test_key/);
+});

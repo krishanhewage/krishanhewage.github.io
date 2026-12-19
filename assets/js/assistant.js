@@ -2,10 +2,9 @@
   "use strict";
 
   const STORAGE_KEY = "creator-vault-workbench-v1";
-  const ACCESS_TOKEN_KEY = "creator-vault-workbench-access";
+  const API_URL = "https://api.groq.com/openai/v1/chat/completions";
+  const MODEL = "openai/gpt-oss-120b";
   const MAX_HISTORY_MESSAGES = 12;
-  const config = window.PERSONAL_ASSISTANT_CONFIG || {};
-  const endpoint = typeof config.endpoint === "string" ? config.endpoint.trim() : "";
   const elements = {
     sidebar: document.querySelector("#conversation-sidebar"),
     conversationList: document.querySelector("#conversation-list"),
@@ -15,11 +14,10 @@
     connectionDot: document.querySelector("#connection-dot"),
     connectionState: document.querySelector("#connection-state"),
     error: document.querySelector("#assistant-error"),
-    accessControls: document.querySelector("#access-controls"),
-    accessTokenInput: document.querySelector("#access-token"),
-    accessStatus: document.querySelector("#access-status"),
-    unlockButton: document.querySelector("#unlock-workbench"),
-    lockButton: document.querySelector("#lock-workbench"),
+    apiKeyInput: document.querySelector("#groq-api-key"),
+    apiKeyStatus: document.querySelector("#api-key-status"),
+    setApiKeyButton: document.querySelector("#set-api-key"),
+    clearApiKeyButton: document.querySelector("#clear-api-key"),
     messageArea: document.querySelector("#message-area"),
     messageInput: document.querySelector("#message-input"),
     messageList: document.querySelector("#message-list"),
@@ -69,13 +67,7 @@
 
   const state = loadState();
   let sending = false;
-  let accessToken = "";
-
-  try {
-    accessToken = sessionStorage.getItem(ACCESS_TOKEN_KEY) || "";
-  } catch (error) {
-    console.warn("Could not read the Workbench access token for this tab.", error);
-  }
+  let apiKey = "";
 
   function currentConversation() {
     return state.conversations.find((chat) => chat.id === state.selectedId);
@@ -167,7 +159,7 @@
   }
 
   function updateSendButton() {
-    elements.sendButton.disabled = !endpoint || !accessToken || sending || !elements.messageInput.value.trim();
+    elements.sendButton.disabled = !apiKey || sending || !elements.messageInput.value.trim();
     elements.sendLabel.textContent = sending ? "Thinking…" : "Send";
   }
 
@@ -185,62 +177,59 @@
   }
 
   async function sendMessage(content) {
-    if (!endpoint || sending || !content.trim()) return;
+    if (!apiKey || sending || !content.trim()) return;
     clearError();
     const chat = currentConversation();
     if (!chat) return;
-    let accessRejected = false;
+    let keyRejected = false;
 
     const history = [...chat.messages, { role: "user", content: content.trim() }]
       .slice(-MAX_HISTORY_MESSAGES);
     appendMessage("user", content.trim());
     sending = true;
-    setConnectionState("Sending securely", "");
+    setConnectionState("Sending to Groq", "");
     updateSendButton();
     document.querySelector("#clear-chat").disabled = true;
 
     try {
-      const response = await fetch(endpoint, {
+      const response = await fetch(API_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "X-Workbench-Token": accessToken
+          "Authorization": `Bearer ${apiKey}`
         },
-        body: JSON.stringify({ messages: history })
+        body: JSON.stringify({ model: MODEL, messages: history })
       });
       const payload = await response.json().catch(() => null);
       if (!response.ok) {
-        if (response.status === 401) {
-          accessRejected = true;
-          accessToken = "";
-          try {
-            sessionStorage.removeItem(ACCESS_TOKEN_KEY);
-          } catch (error) {
-            console.warn("Could not clear the rejected Workbench access token.", error);
-          }
-          updateAccessControls();
-          throw new Error("The access token was not accepted. Enter the correct token to continue.");
+        if (response.status === 401 || response.status === 403) {
+          keyRejected = true;
+          apiKey = "";
+          updateApiKeyControls();
+          throw new Error("Groq did not accept this API key or it lacks permission. Check the key in Groq Console and enter it again.");
         }
-        if (response.status === 403) {
-          throw new Error("The AI endpoint denied this website origin. Check the Worker origin setting.");
+        if (response.status === 429) {
+          throw new Error("Groq rate limit or usage limit reached. Check your account limits and billing settings in Groq Console.");
         }
-        throw new Error(payload?.error || "The AI service could not complete this request. Check your connection and server setup.");
+        throw new Error(response.status >= 500
+          ? "Groq is temporarily unavailable. Try again later."
+          : `Groq could not complete this request (HTTP ${response.status}). Check the model and request details.`);
       }
-      if (typeof payload?.reply !== "string" || !payload.reply.trim()) {
-        throw new Error("The AI service returned an empty or unexpected response.");
+      const reply = payload?.choices?.[0]?.message?.content;
+      if (typeof reply !== "string" || !reply.trim()) {
+        throw new Error("Groq returned an empty or unexpected response.");
       }
-      appendMessage("assistant", payload.reply.trim());
+      appendMessage("assistant", reply.trim());
       setConnectionState("Response received", "ready");
       elements.connectionCard.classList.add("is-configured");
     } catch (error) {
-      console.error("Workbench request failed.", error);
       showError(error instanceof TypeError
-        ? "Could not reach the AI endpoint. Check the Worker URL, network connection, and allowed website origin."
+        ? "Could not reach Groq. Check your network connection and try again."
         : error.message);
-      if (accessRejected) {
-        document.querySelector("#connection-title").textContent = "AI Workbench is locked";
-        elements.connectionDescription.textContent = "The access token was not accepted. Enter the correct token to try again.";
-        setConnectionState("Access token rejected", "error");
+      if (keyRejected) {
+        document.querySelector("#connection-title").textContent = "Groq API key needs attention";
+        elements.connectionDescription.textContent = "The key was cleared from memory. Check it in Groq Console and enter it again.";
+        setConnectionState("API key rejected", "error");
       } else {
         setConnectionState("Request failed", "error");
       }
@@ -266,14 +255,13 @@
     elements.sidebar.classList.remove("is-open");
   }
 
-  function updateAccessControls() {
-    elements.accessControls.hidden = !endpoint;
-    elements.unlockButton.hidden = Boolean(accessToken);
-    elements.lockButton.hidden = !accessToken;
-    elements.accessTokenInput.hidden = Boolean(accessToken);
-    elements.accessStatus.textContent = accessToken
-      ? "Unlocked in this tab only. Lock the Workbench when you are done."
-      : "Your token is kept in this tab only and is not saved with your chats.";
+  function updateApiKeyControls() {
+    elements.setApiKeyButton.hidden = Boolean(apiKey);
+    elements.clearApiKeyButton.hidden = !apiKey;
+    elements.apiKeyInput.hidden = Boolean(apiKey);
+    elements.apiKeyStatus.textContent = apiKey
+      ? "Your key is held in this page's memory only. Clear it when you are done; it is sent directly to Groq with each request."
+      : "Your key is never saved in browser storage or chat history. It is cleared when you leave or reload this page.";
     updateSendButton();
   }
 
@@ -321,55 +309,30 @@
   document.querySelector("#close-sidebar").addEventListener("click", () => {
     elements.sidebar.classList.remove("is-open");
   });
-  elements.unlockButton.addEventListener("click", () => {
-    const enteredToken = elements.accessTokenInput.value.trim();
-    if (!enteredToken) {
-      showError("Enter the private access token configured for your Worker.");
+  elements.setApiKeyButton.addEventListener("click", () => {
+    const enteredKey = elements.apiKeyInput.value.trim();
+    if (!enteredKey) {
+      showError("Enter your Groq API key to continue.");
       return;
     }
-    accessToken = enteredToken;
-    elements.accessTokenInput.value = "";
-    try {
-      sessionStorage.setItem(ACCESS_TOKEN_KEY, accessToken);
-    } catch (error) {
-      console.warn("Could not save the Workbench access token for this tab.", error);
-      accessToken = "";
-      showError("This browser could not keep the access token for this tab. Check its storage and privacy settings.");
-      updateAccessControls();
-      return;
-    }
+    apiKey = enteredKey;
+    elements.apiKeyInput.value = "";
     clearError();
-    setConnectionState("Access token set", "");
-    updateAccessControls();
+    document.querySelector("#connection-title").textContent = "Connected to Groq";
+    elements.connectionDescription.textContent = "Your messages go directly from this browser to Groq using your API key.";
+    setConnectionState("API key ready", "ready");
+    updateApiKeyControls();
   });
-  elements.lockButton.addEventListener("click", () => {
-    accessToken = "";
-    try {
-      sessionStorage.removeItem(ACCESS_TOKEN_KEY);
-    } catch (error) {
-      console.warn("Could not clear the Workbench access token.", error);
-    }
+  elements.clearApiKeyButton.addEventListener("click", () => {
+    apiKey = "";
     clearError();
-    document.querySelector("#connection-title").textContent = "AI Workbench is locked";
-    elements.connectionDescription.textContent = "Enter your private access token to unlock this tab. Provider credentials stay on the server.";
-    setConnectionState("Locked", "");
-    updateAccessControls();
+    document.querySelector("#connection-title").textContent = "Add your Groq API key";
+    elements.connectionDescription.textContent = "Enter a key you created in Groq Console. The key stays in this page's memory and is sent directly to Groq.";
+    setConnectionState("API key cleared", "");
+    updateApiKeyControls();
   });
 
-  if (endpoint) {
-    elements.connectionCard.classList.add("is-configured");
-    document.querySelector("#connection-title").textContent = accessToken
-      ? "Backend endpoint configured"
-      : "AI Workbench is locked";
-    elements.connectionDescription.textContent = accessToken
-      ? "The endpoint will be checked when you send a message. Your provider credentials stay on the server."
-      : "Enter your private access token to unlock this tab. Provider credentials stay on the server.";
-    document.querySelector("#setup-details").open = false;
-    setConnectionState(accessToken ? "Access token set" : "Locked", "");
-  } else {
-    setConnectionState("Setup needed", "");
-  }
-
-  updateAccessControls();
+  setConnectionState("API key needed", "");
+  updateApiKeyControls();
   render();
 })();

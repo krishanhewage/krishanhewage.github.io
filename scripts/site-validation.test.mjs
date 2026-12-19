@@ -81,20 +81,34 @@ test("Cloudflare download verification is configured for the live domain", () =>
   assert.match(privacy, /Cloudflare Turnstile protects the normal download flow/);
 });
 
-test("AI Workbench has a clear unconfigured state and uses a server endpoint", () => {
+test("AI Workbench accepts a visitor Groq key and explains direct API use", () => {
   assert.match(home, /href="\/workbench\/">AI Workbench/);
   assert.match(workbench, /<title>AI Workbench \| Creator Vault<\/title>/);
   assert.match(workbench, /href="\/workbench\/" aria-current="page"/);
-  assert.match(workbench, /AI Workbench is not connected yet/);
-  assert.match(workbench, /FreeLLMAPI/);
-  assert.match(workbench, /assistant-config\.js/);
+  assert.match(workbench, /id="groq-api-key"/);
+  assert.match(workbench, /id="set-api-key"/);
+  assert.match(workbench, /id="clear-api-key"/);
+  assert.match(workbench, /openai\/gpt-oss-120b/);
+  assert.match(workbench, /directly to Groq/);
+  assert.match(workbench, /charges may apply/);
+  assert.match(workbench, /browser extensions, and developer tools/i);
+  assert.doesNotMatch(workbench, /FreeLLMAPI|WORKBENCH_ACCESS_TOKEN|Cloudflare Worker/);
   assert.match(workbench, /assistant\.js/);
   assert.match(workbench, /href="\/privacy\/"/);
-  const config = readSiteFile("assets/js/assistant-config.js");
-  assert.match(config, /endpoint: ""/);
-  assert.doesNotMatch(config, /api[_-]?key|secret|token/i);
+  const assistant = readSiteFile("assets/js/assistant.js");
+  assert.match(assistant, /https:\/\/api\.groq\.com\/openai\/v1\/chat\/completions/);
+  assert.match(assistant, /Authorization/);
+  assert.match(assistant, /openai\/gpt-oss-120b/);
+  assert.doesNotMatch(assistant, /sessionStorage|apiKey\s*[,}]\s*JSON\.stringify\(state\)/);
   assert.match(privacy, /AI Workbench saves conversations in your browser's local storage/);
+  assert.match(privacy, /sent directly from your browser to Groq's API/);
+  assert.match(privacy, /not saved with chats or in browser storage/);
+  assert.match(privacy, /currently has per-token pricing/);
   assert.match(terms, /AI Workbench can produce inaccurate/);
+  assert.match(terms, /any charges or limits applied by Groq/);
+  const setup = readSiteFile("docs/ai-workbench.md");
+  assert.match(setup, /key is held in JavaScript memory only/);
+  assert.match(setup, /charges may apply/);
 });
 
 test("legal and contact pages are published with the supplied address", () => {

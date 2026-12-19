@@ -8,7 +8,7 @@ The site includes search/social metadata, structured data, a generated sitemap, 
 
 The downloads page uses Cloudflare Turnstile and a Worker to verify visitors before serving files through the normal download buttons. See [Cloudflare download verification](cloudflare/download-gate/README.md) for deployment details and the public-file limitation.
 
-The `/workbench/` page is a browser-based personal AI assistant. Its optional Cloudflare Worker proxies OpenAI-compatible chat-completion requests to a separately hosted FreeLLMAPI instance; provider credentials stay in a Worker secret. See [AI Workbench setup](cloudflare/personal-assistant/README.md) for deployment and privacy details. The Workbench is intentionally disconnected until its endpoint and provider are configured.
+The `/workbench/` page is a browser-based AI assistant that sends chat requests directly to Groq with a visitor-provided API key. The key stays in page memory only and is never saved with conversations. The Workbench uses `openai/gpt-oss-120b`; Groq currently lists per-token pricing for this model, and free usage, limits, and prices may change. See [AI Workbench setup](docs/ai-workbench.md) for key safety, billing, and privacy details.
 
 The homepage also includes a hand-picked creator-gear guide with Amazon Associates search links; it does not use a product API or display copied prices, ratings, or product images. See [Amazon affiliate gear links](docs/amazon-affiliate-picks.md) for the link and disclosure details.
 

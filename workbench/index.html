@@ -61,7 +61,7 @@
         <button class="icon-button mobile-menu" id="open-sidebar" type="button" aria-label="Open conversation history">☰</button>
         <div class="connection-label">
           <span class="connection-dot" id="connection-dot" aria-hidden="true"></span>
-          <span id="connection-state">Setup needed</span>
+          <span id="connection-state">API key needed</span>
         </div>
         <button class="clear-button" id="clear-chat" type="button" disabled>Clear chat</button>
       </div>
@@ -78,26 +78,26 @@
       <section class="connection-card" id="connection-card" aria-labelledby="connection-title" role="status">
         <div class="connection-card-icon" aria-hidden="true">↗</div>
         <div class="connection-card-copy">
-          <h3 id="connection-title">AI Workbench is not connected yet</h3>
-          <p id="connection-description">Your conversations stay in this browser. Add your private Worker endpoint and access token to start sending messages.</p>
-          <div class="access-controls" id="access-controls" hidden>
-            <label for="access-token">Personal access token</label>
+          <h3 id="connection-title">Add your Groq API key</h3>
+          <p id="connection-description">Enter a key you created in Groq Console. The key stays in this page's memory and is sent directly to Groq.</p>
+          <p class="access-warning" id="api-key-warning">Your key is sent to Groq and is not saved in browser storage or chat history. While this page is open, its scripts, browser extensions, and developer tools may access the key. The selected model currently has token pricing; charges may apply. Check your Groq account limits and billing first.</p>
+          <div class="access-controls">
+            <label for="groq-api-key">Your Groq API key</label>
             <div class="access-entry">
-              <input id="access-token" type="password" autocomplete="off" spellcheck="false" placeholder="Enter your Worker access token">
-              <button id="unlock-workbench" type="button">Unlock</button>
-              <button id="lock-workbench" type="button" hidden>Lock</button>
+              <input id="groq-api-key" type="password" autocomplete="off" spellcheck="false" aria-describedby="api-key-warning api-key-status" placeholder="Paste your Groq API key">
+              <button id="set-api-key" type="button">Use key</button>
+              <button id="clear-api-key" type="button" hidden>Clear key</button>
             </div>
-            <p class="access-status" id="access-status">The token is kept in this tab only.</p>
+            <p class="access-status" id="api-key-status">Your key is never saved in browser storage or chat history.</p>
           </div>
           <details class="setup-details" id="setup-details">
-            <summary>Set up the FreeLLMAPI connection</summary>
+            <summary>How to connect</summary>
             <ol>
-              <li>Deploy the included Cloudflare Worker using the setup guide in <code>cloudflare/personal-assistant/README.md</code>.</li>
-              <li>Configure the Worker with your self-hosted FreeLLMAPI HTTPS base URL and save its API key and a private access token as Worker secrets.</li>
-              <li>Set the deployed Worker URL in <code>assets/js/assistant-config.js</code>, then publish the site. Never put the provider key in this file.</li>
+              <li>Create your own API key in <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Groq Console</a>.</li>
+              <li>Paste the key above and select <strong>Use key</strong>. It remains only in this page's memory and is cleared when you clear it, reload, or leave.</li>
+              <li>The selected model is <code>openai/gpt-oss-120b</code>. Groq currently lists usage at $0.33 per million input tokens and $0.71 per million output tokens. Any free usage, limits, and prices can change; check your Groq account before using it, as charges may apply.</li>
             </ol>
-            <p>FreeLLMAPI is a self-hosted router, not a hosted API included with this page. The backend must be reachable over HTTPS by the Worker.</p>
-            <a href="https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/api/01-rest-api.md" target="_blank" rel="noopener noreferrer">FreeLLMAPI API reference ↗</a>
+            <p>Use a dedicated key with account limits, avoid shared devices, and clear it when finished. Do not enter a key you cannot safely expose to this browser session.</p>
           </details>
         </div>
       </section>
@@ -145,11 +145,10 @@
           </button>
         </div>
       </form>
-      <p class="privacy-note">Chats are saved in this browser and sent to your configured AI service when you submit. Don't share confidential information. <a href="/privacy/">Privacy details</a></p>
+      <p class="privacy-note">Chats are saved in this browser and sent to Groq when you submit. Your API key is not saved. Don't share confidential information. <a href="/privacy/">Privacy details</a></p>
     </section>
   </main>
 
-  <script src="/assets/js/assistant-config.js"></script>
   <script src="/assets/js/assistant.js" defer></script>
 </body>
 </html>
