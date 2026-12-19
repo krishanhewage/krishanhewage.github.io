@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f2eb">
+  <title>AI Workbench | Creator Vault</title>
+  <meta name="description" content="A browser-based workspace for planning, writing, and thinking through your next piece of work with AI.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://listhubpro.wiki/workbench/">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/creator-vault-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/store.css">
+  <link rel="stylesheet" href="/assets/css/assistant.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Creator Vault">
+  <meta property="og:title" content="AI Workbench | Creator Vault">
+  <meta property="og:description" content="A practical AI workspace for your personal work.">
+  <meta property="og:url" content="https://listhubpro.wiki/workbench/">
+  <meta property="og:image" content="https://listhubpro.wiki/assets/img/creator-vault-social-card.png">
+</head>
+<body class="assistant-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="assistant-header">
+    <a class="brand" href="/" aria-label="Creator Vault home">
+      <span class="brand-mark" aria-hidden="true">CV</span>
+      <span>Creator Vault <span class="brand-divider">/</span> Workbench</span>
+    </a>
+    <nav aria-label="Workbench navigation">
+      <a href="/workbench/" aria-current="page">AI Workbench</a>
+      <a href="/">Home</a>
+      <a href="/downloads/">Creator resources</a>
+    </nav>
+  </header>
+
+  <main class="workbench" id="main-content">
+    <aside class="conversation-sidebar" id="conversation-sidebar" aria-label="Conversation history">
+      <div class="sidebar-heading">
+        <div>
+          <span class="sidebar-kicker">YOUR WORKSPACE</span>
+          <h1>Workbench</h1>
+        </div>
+        <button class="icon-button mobile-close" id="close-sidebar" type="button" aria-label="Close conversation history">×</button>
+      </div>
+      <button class="new-chat-button" id="new-chat" type="button">
+        <span aria-hidden="true">＋</span> New conversation
+      </button>
+      <div class="history-heading">RECENT</div>
+      <div class="conversation-list" id="conversation-list" aria-live="polite"></div>
+      <div class="sidebar-note">
+        <span class="sidebar-note-icon" aria-hidden="true">✦</span>
+        <p>Make room for clearer thinking. You bring the context; AI helps with the next step.</p>
+      </div>
+      <a class="sidebar-privacy" href="/privacy/">How your conversations are handled <span aria-hidden="true">↗</span></a>
+    </aside>
+
+    <section class="chat-workspace" aria-label="AI work assistant">
+      <div class="workspace-topbar">
+        <button class="icon-button mobile-menu" id="open-sidebar" type="button" aria-label="Open conversation history">☰</button>
+        <div class="connection-label">
+          <span class="connection-dot" id="connection-dot" aria-hidden="true"></span>
+          <span id="connection-state">Setup needed</span>
+        </div>
+        <button class="clear-button" id="clear-chat" type="button" disabled>Clear chat</button>
+      </div>
+
+      <div class="chat-heading">
+        <div>
+          <span class="eyebrow"><span aria-hidden="true">✳</span> A calmer place to think</span>
+          <h2 id="conversation-title">Your personal work assistant</h2>
+          <p>Turn a rough thought into a clear next step.</p>
+        </div>
+        <div class="heading-mark" aria-hidden="true">✳</div>
+      </div>
+
+      <section class="connection-card" id="connection-card" aria-labelledby="connection-title" role="status">
+        <div class="connection-card-icon" aria-hidden="true">↗</div>
+        <div class="connection-card-copy">
+          <h3 id="connection-title">AI Workbench is not connected yet</h3>
+          <p id="connection-description">Your conversations stay in this browser. Add your private Worker endpoint and access token to start sending messages.</p>
+          <div class="access-controls" id="access-controls" hidden>
+            <label for="access-token">Personal access token</label>
+            <div class="access-entry">
+              <input id="access-token" type="password" autocomplete="off" spellcheck="false" placeholder="Enter your Worker access token">
+              <button id="unlock-workbench" type="button">Unlock</button>
+              <button id="lock-workbench" type="button" hidden>Lock</button>
+            </div>
+            <p class="access-status" id="access-status">The token is kept in this tab only.</p>
+          </div>
+          <details class="setup-details" id="setup-details">
+            <summary>Set up the FreeLLMAPI connection</summary>
+            <ol>
+              <li>Deploy the included Cloudflare Worker using the setup guide in <code>cloudflare/personal-assistant/README.md</code>.</li>
+              <li>Configure the Worker with your self-hosted FreeLLMAPI HTTPS base URL and save its API key and a private access token as Worker secrets.</li>
+              <li>Set the deployed Worker URL in <code>assets/js/assistant-config.js</code>, then publish the site. Never put the provider key in this file.</li>
+            </ol>
+            <p>FreeLLMAPI is a self-hosted router, not a hosted API included with this page. The backend must be reachable over HTTPS by the Worker.</p>
+            <a href="https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/api/01-rest-api.md" target="_blank" rel="noopener noreferrer">FreeLLMAPI API reference ↗</a>
+          </details>
+        </div>
+      </section>
+
+      <div class="message-area" id="message-area">
+        <div class="welcome-panel" id="welcome-panel">
+          <div class="welcome-symbol" aria-hidden="true">✳</div>
+          <h3>What are you working through?</h3>
+          <p>Pick a starting point or write whatever is on your mind.</p>
+          <div class="prompt-grid" role="group" aria-label="Suggested prompts">
+            <button type="button" class="prompt-card" data-prompt="Help me turn this rough idea into a practical plan with clear next steps: ">
+              <span class="prompt-icon prompt-icon-gold" aria-hidden="true">↗</span>
+              <span><strong>Make a plan</strong><small>Break a project into doable steps</small></span>
+              <span class="prompt-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="prompt-card" data-prompt="Help me write this clearly and naturally. Keep my meaning, and ask questions if you need more context: ">
+              <span class="prompt-icon prompt-icon-coral" aria-hidden="true">Aa</span>
+              <span><strong>Write something</strong><small>Find the words and shape a draft</small></span>
+              <span class="prompt-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="prompt-card" data-prompt="Help me think through this decision. Lay out the options, trade-offs, assumptions, and what I should learn next: ">
+              <span class="prompt-icon prompt-icon-green" aria-hidden="true">◇</span>
+              <span><strong>Think it through</strong><small>Compare choices without the noise</small></span>
+              <span class="prompt-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="prompt-card" data-prompt="Turn these notes into a concise summary, then list open questions and action items: ">
+              <span class="prompt-icon prompt-icon-pink" aria-hidden="true">≡</span>
+              <span><strong>Summarize notes</strong><small>Pull out decisions and actions</small></span>
+              <span class="prompt-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+        <div class="message-list" id="message-list" aria-live="polite" aria-relevant="additions text"></div>
+      </div>
+
+      <div class="assistant-error" id="assistant-error" role="alert" hidden></div>
+      <form class="composer" id="composer">
+        <label class="sr-only" for="message-input">Message your work assistant</label>
+        <textarea id="message-input" name="message" rows="1" maxlength="8000" placeholder="Ask a question or share what you're working on…" autocomplete="off"></textarea>
+        <div class="composer-bottom">
+          <span>Enter to send <span aria-hidden="true">·</span> Shift + Enter for a new line</span>
+          <button class="send-button" id="send-button" type="submit" disabled>
+            <span id="send-label">Send</span>
+            <span aria-hidden="true">↑</span>
+          </button>
+        </div>
+      </form>
+      <p class="privacy-note">Chats are saved in this browser and sent to your configured AI service when you submit. Don't share confidential information. <a href="/privacy/">Privacy details</a></p>
+    </section>
+  </main>
+
+  <script src="/assets/js/assistant-config.js"></script>
+  <script src="/assets/js/assistant.js" defer></script>
+</body>
+</html>
