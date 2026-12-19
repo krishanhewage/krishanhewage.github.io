@@ -106,7 +106,7 @@ test("AI Workbench accepts a visitor Groq key and explains direct API use", () =
   assert.match(privacy, /currently has per-token pricing/);
   assert.match(terms, /AI Workbench can produce inaccurate/);
   assert.match(terms, /any charges or limits applied by Groq/);
-  const setup = readSiteFile("docs/ai-workbench.md");
+  const setup = readFileSync(path.join(projectRoot, "docs/ai-workbench.md"), "utf8");
   assert.match(setup, /key is held in JavaScript memory only/);
   assert.match(setup, /charges may apply/);
 });
