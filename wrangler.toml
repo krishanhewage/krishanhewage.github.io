@@ -1,0 +1,8 @@
+name = "creator-vault-amazon-search"
+main = "worker/amazon-search.mjs"
+compatibility_date = "2026-12-19"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGIN = "https://krishanhewage.github.io"
+LWA_TOKEN_URL = "https://api.amazon.com/auth/o2/token"
