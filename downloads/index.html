@@ -72,7 +72,7 @@
         <p>Audience research, 12 human-first prompt playbooks, a 30-day publishing plan, and a learning scorecard.</p>
         <p class="file-status" data-file-status>Checking file…</p>
         <div class="download-actions">
-          <a class="download-button download-button-primary" href="/assets/downloads/creator-os-guide.pdf" download data-file-check>Download PDF <span aria-hidden="true">↓</span></a>
+          <a class="download-button download-button-primary" href="/assets/downloads/creator-os-guide.pdf" download data-file-check data-gated-file="creator-os-guide.pdf">Download PDF <span aria-hidden="true">↓</span></a>
           <a class="download-text-link" href="/assets/downloads/creator-os-guide.html">Read online</a>
         </div>
       </article>
@@ -84,7 +84,7 @@
         <p>Thirty content prompts, six caption structures, a planning calendar, and a weekly worksheet.</p>
         <p class="file-status" data-file-status>Checking file…</p>
         <div class="download-actions">
-          <a class="download-button download-button-primary" href="/assets/downloads/creator-growth-kit.pdf" download data-file-check>Download PDF <span aria-hidden="true">↓</span></a>
+          <a class="download-button download-button-primary" href="/assets/downloads/creator-growth-kit.pdf" download data-file-check data-gated-file="creator-growth-kit.pdf">Download PDF <span aria-hidden="true">↓</span></a>
           <a class="download-text-link" href="/assets/downloads/creator-growth-kit.html">Read online</a>
         </div>
       </article>
@@ -96,7 +96,7 @@
         <p>Get the original guide, planner spreadsheet, and start-here instructions together in one archive.</p>
         <p class="file-status" data-file-status>Checking file…</p>
         <div class="download-actions">
-          <a class="download-button download-button-primary" href="/assets/downloads/creator-os-bundle.zip" download data-file-check>Download bundle <span aria-hidden="true">↓</span></a>
+          <a class="download-button download-button-primary" href="/assets/downloads/creator-os-bundle.zip" download data-file-check data-gated-file="creator-os-bundle.zip">Download bundle <span aria-hidden="true">↓</span></a>
           <a class="download-text-link" href="/assets/downloads/START-HERE.txt">What's included</a>
         </div>
       </article>
@@ -105,10 +105,26 @@
     <p class="download-note">The guides are practical starting points, not promises of reach or business results. Review claims, add your own experience, and follow each platform's current rules.</p>
   </main>
 
+  <dialog class="download-gate-dialog" data-download-gate-dialog aria-labelledby="download-gate-title">
+    <div class="download-gate-panel">
+      <button class="download-gate-close" type="button" data-download-gate-close>Close</button>
+      <span class="kicker">CLOUDFLARE CHECK</span>
+      <h2 id="download-gate-title">Verify to download</h2>
+      <p>Complete the quick check to continue with your download.</p>
+      <div data-turnstile-widget></div>
+      <p class="download-gate-message" data-download-gate-status role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+
   <footer class="download-footer">
     <a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true">CV</span><span>Creator Vault</span></a>
     <p>Make better content. Build real momentum.</p>
     <a href="/#creator-gear">Explore creator gear</a>
+    <nav class="footer-links" aria-label="Legal and contact">
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/contact/">Contact</a>
+    </nav>
   </footer>
 
   <script>
@@ -145,5 +161,7 @@
       });
     })();
   </script>
+  <script src="/assets/js/download-gate-config.js" defer></script>
+  <script src="/assets/js/download-gate.js" defer></script>
 </body>
 </html>

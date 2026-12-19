@@ -9,6 +9,9 @@ const siteRoot = path.resolve(projectRoot, process.env.SITE_ROOT || ".");
 const readSiteFile = (file) => readFileSync(path.join(siteRoot, file), "utf8");
 const home = readSiteFile("index.html");
 const downloads = readSiteFile("downloads/index.html");
+const privacy = readSiteFile("privacy/index.html");
+const terms = readSiteFile("terms/index.html");
+const contact = readSiteFile("contact/index.html");
 
 test("homepage has complete share and search metadata", () => {
   assert.match(home, /<title>[^<]+<\/title>/);
@@ -50,6 +53,8 @@ test("download page exposes accessible status and direct file fallbacks", () => 
   assert.match(downloads, /Preparing your downloads/);
   assert.match(downloads, /Ready — your downloads are available below/);
   assert.match(downloads, /The download links are still available/);
+  assert.match(downloads, /data-gated-file="creator-os-guide\.pdf"/);
+  assert.match(downloads, /download-gate-config\.js/);
 
   const pdfLinks = [...downloads.matchAll(/href="(\/assets\/downloads\/[^"]+\.pdf)" download/g)];
   assert.equal(pdfLinks.length, 2);
@@ -65,6 +70,22 @@ test("download page exposes accessible status and direct file fallbacks", () => 
     const guide = readSiteFile(`assets/downloads/${file}`);
     assert.match(guide, /<meta name="description" content="[^"]{50,160}">/);
     assert.ok(guide.includes(`<link rel="canonical" href="https://listhubpro.wiki/assets/downloads/${file}">`));
+  }
+});
+
+test("legal and contact pages are published with the supplied address", () => {
+  assert.match(privacy, /<title>Privacy Policy \| Creator Vault<\/title>/);
+  assert.match(privacy, /GitHub Pages/);
+  assert.match(privacy, /Amazon Associates/);
+  assert.match(privacy, /Google Fonts/);
+  assert.match(terms, /<title>Terms of Use \| Creator Vault<\/title>/);
+  assert.match(terms, /without a promise of audience growth, sales, income/);
+  assert.match(contact, /<title>Contact \| Creator Vault<\/title>/);
+  assert.match(contact, /href="mailto:contact@listhubpro\.wiki"/);
+  for (const page of [home, downloads]) {
+    assert.match(page, /href="\/privacy\/"/);
+    assert.match(page, /href="\/terms\/"/);
+    assert.match(page, /href="\/contact\/"/);
   }
 });
 
@@ -124,7 +145,7 @@ test("robots, sitemap, share art, and production exclusions are configured", () 
 });
 
 test("important same-site links resolve to files in the published site", () => {
-  const pages = [home, downloads, readSiteFile("404.html")];
+  const pages = [home, downloads, privacy, terms, contact, readSiteFile("404.html")];
   for (const html of pages) {
     const links = [...html.matchAll(/(?:href|src)="([^"]+)"/g)];
     for (const [, value] of links) {
