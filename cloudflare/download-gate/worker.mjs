@@ -99,7 +99,7 @@ export default {
 
     let assetResponse;
     try {
-      assetResponse = await fetch(new URL(download.path, env.DOWNLOAD_ORIGIN), { redirect: "error" });
+      assetResponse = await fetch(new URL(download.path, env.DOWNLOAD_ORIGIN), { redirect: "manual" });
     } catch (error) {
       console.error("Download origin request failed:", error);
       return response(502, { error: "The download is temporarily unavailable." }, corsHeaders);
