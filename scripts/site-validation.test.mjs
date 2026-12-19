@@ -12,6 +12,7 @@ const downloads = readSiteFile("downloads/index.html");
 const privacy = readSiteFile("privacy/index.html");
 const terms = readSiteFile("terms/index.html");
 const contact = readSiteFile("contact/index.html");
+const workbench = readSiteFile("workbench/index.html");
 
 test("homepage has complete share and search metadata", () => {
   assert.match(home, /<title>[^<]+<\/title>/);
@@ -78,6 +79,22 @@ test("Cloudflare download verification is configured for the live domain", () =>
   assert.match(config, /siteKey: "0x[A-Za-z0-9]+"/);
   assert.match(config, /endpoint: "https:\/\/creator-vault-download-gate\.krishantlakmal\.workers\.dev\/download"/);
   assert.match(privacy, /Cloudflare Turnstile protects the normal download flow/);
+});
+
+test("AI Workbench has a clear unconfigured state and uses a server endpoint", () => {
+  assert.match(home, /href="\/workbench\/">AI Workbench/);
+  assert.match(workbench, /<title>AI Workbench \| Creator Vault<\/title>/);
+  assert.match(workbench, /href="\/workbench\/" aria-current="page"/);
+  assert.match(workbench, /AI Workbench is not connected yet/);
+  assert.match(workbench, /FreeLLMAPI/);
+  assert.match(workbench, /assistant-config\.js/);
+  assert.match(workbench, /assistant\.js/);
+  assert.match(workbench, /href="\/privacy\/"/);
+  const config = readSiteFile("assets/js/assistant-config.js");
+  assert.match(config, /endpoint: ""/);
+  assert.doesNotMatch(config, /api[_-]?key|secret|token/i);
+  assert.match(privacy, /AI Workbench saves conversations in your browser's local storage/);
+  assert.match(terms, /AI Workbench can produce inaccurate/);
 });
 
 test("legal and contact pages are published with the supplied address", () => {
@@ -152,7 +169,7 @@ test("robots, sitemap, share art, and production exclusions are configured", () 
 });
 
 test("important same-site links resolve to files in the published site", () => {
-  const pages = [home, downloads, privacy, terms, contact, readSiteFile("404.html")];
+  const pages = [home, downloads, privacy, terms, contact, workbench, readSiteFile("404.html")];
   for (const html of pages) {
     const links = [...html.matchAll(/(?:href|src)="([^"]+)"/g)];
     for (const [, value] of links) {
