@@ -145,9 +145,16 @@ export async function handleSearchRequest(request, env, fetchImpl = fetch) {
     return jsonResponse({ error: "Search terms must be between 2 and 120 characters." }, 400, origin);
   }
 
-  const partnerTag = env.AMAZON_ASSOCIATE_TAG || "";
-  if (!env.CREATORS_API_CLIENT_ID || !env.CREATORS_API_CLIENT_SECRET || !/^[A-Za-z0-9-]{1,64}$/.test(partnerTag)) {
-    return jsonResponse({ error: "Amazon product search is not configured yet." }, 503, origin);
+  const partnerTag = (env.AMAZON_ASSOCIATE_TAG || "").trim();
+  if (!env.CREATORS_API_CLIENT_ID || !env.CREATORS_API_CLIENT_SECRET) {
+    return jsonResponse({
+      error: "Amazon Creators API client credentials are missing. Check the client ID and client secret Worker secrets."
+    }, 503, origin);
+  }
+  if (!/^[A-Za-z0-9-]{1,64}$/.test(partnerTag)) {
+    return jsonResponse({
+      error: "The Amazon US tracking ID is missing or invalid. Use the plain tracking ID from Amazon Associates."
+    }, 503, origin);
   }
 
   try {
